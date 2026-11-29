@@ -1,4 +1,4 @@
-# ⚖️ Hệ Thống Hỗ Trợ Rà Soát và Đề Xuất Hợp Đồng Dân Sự & Lao Động AI (LegalTech AI)
+# ⚖️ Ứng Dụng Document AI Và Hybrid RAG Trong Rà Soát Rủi Ro Và Đề Xuất Điều Khoản Hợp Đồng Dân Sự, Lao Động Tiếng Việt
 ### Legal Document AI • Hybrid Legal RAG • Multi-Agent Reflection • Human-In-The-Loop
 
 > Toàn bộ mã nguồn chính thức của đề tài đã được chuẩn hóa và tổ chức tập trung tại thư mục **[`NLP333/`](./NLP333)**.

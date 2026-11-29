@@ -1,6 +1,6 @@
-# HỆ THỐNG PHÂN TÍCH RỦI RO & RÀ SOÁT ĐIỀU KHOẢN HỢP ĐỒNG THÔNG MINH (LEGAL NLP PIPELINE)
+# ỨNG DỤNG DOCUMENT AI VÀ HYBRID RAG TRONG RÀ SOÁT RỦI RO VÀ ĐỀ XUẤT ĐIỀU KHOẢN HỢP ĐỒNG DÂN SỰ, LAO ĐỘNG TIẾNG VIỆT
 
-Hệ thống ứng dụng trí tuệ nhân tạo (NLP, Hybrid RAG, Multi-Agent & Legal NLI) hỗ trợ người thuê nhà và người lao động phát hiện bẫy pháp lý, điều khoản bất lợi, vi phạm luật và tự động sinh bản sửa đổi (Redline).
+Hệ thống ứng dụng trí tuệ nhân tạo (Document AI, Hybrid Legal RAG, Multi-Agent & Legal NLI) hỗ trợ người thuê nhà và người lao động rà soát rủi ro, phát hiện bẫy pháp lý, điều khoản bất lợi, vi phạm luật và tự động sinh bản sửa đổi (Redline).
 
 ---
 

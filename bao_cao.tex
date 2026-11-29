@@ -1,0 +1,1659 @@
+
+\documentclass[12pt,a4paper,oneside]{report}
+
+% =====================================================================
+%  CẤU HÌNH TRANG IN VÀ ĐỊNH DẠNG THEO QUY CHUẨN BÁO CÁO KHOA HỌC ICTU
+% =====================================================================
+\usepackage[a4paper,left=3.5cm,right=2.0cm,top=2.5cm,bottom=2.5cm,
+            headheight=16pt,headsep=0.8cm]{geometry}
+
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setmonofont{Latin Modern Mono}[Scale=0.9]
+
+\usepackage[vietnamese]{babel}
+\usepackage{setspace}
+\setstretch{1.3}
+
+\setlength{\parindent}{1.0cm}
+\setlength{\parskip}{6pt}
+
+\usepackage{indentfirst}
+
+
+% =====================================================================
+%  CÁC GÓI BỔ TRỢ TOÁN HỌC, ĐỒ HỌA, BẢNG BIỂU VÀ ĐỊNH DẠNG
+% =====================================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array,booktabs,tabularx,multirow,longtable}
+\renewcommand{\arraystretch}{1.3}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds,shapes.geometric}
+\usepackage{caption}
+\captionsetup{labelsep=period,labelfont=bf,font=normalsize,skip=6pt}
+\captionsetup[table]{position=top}
+\captionsetup[figure]{position=bottom}
+
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage[nottoc]{tocbibind}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.5cm}
+\usepackage{fancyhdr}
+\usepackage[unicode]{hyperref}
+
+% =====================================================================
+%  THÔNG TIN BÁO CÁO VÀ BIẾN DỮ LIỆU CHUẨN ICTU
+% =====================================================================
+\newcommand{\truong}{TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}
+\newcommand{\khoa}{KHOA CÔNG NGHỆ THÔNG TIN}
+\newcommand{\loaibaocao}{BÁO CÁO TIỂU LUẬN}
+\newcommand{\hocphan}{Xử lý Ngôn ngữ Tự nhiên}
+\newcommand{\tendetai}{ỨNG DỤNG DOCUMENT AI VÀ HYBRID RAG TRONG RÀ SOÁT RỦI RO VÀ ĐỀ XUẤT ĐIỀU KHOẢN HỢP ĐỒNG DÂN SỰ, LAO ĐỘNG TIẾNG VIỆT}
+\newcommand{\giangvien}{TS. Trần Văn Khánh}
+\newcommand{\nhom}{Nhóm 10}
+\newcommand{\svAten}{Trần Đặng Vương Quốc Long}
+\newcommand{\svAvaitro}{Trưởng nhóm}
+\newcommand{\svBten}{Nguyễn Văn Chỉnh}
+\newcommand{\svBvaitro}{Thành viên}
+\newcommand{\svCten}{Nguyễn Văn Minh}
+\newcommand{\svCvaitro}{Thành viên}
+\newcommand{\diadiem}{Thái Nguyên}
+\newcommand{\thoigian}{Năm 2026}
+
+\hypersetup{
+  colorlinks=false,
+  hidelinks=true,
+  pdftitle={\tendetai},
+  pdfauthor={\svAten, \svBten, \svCten},
+  pdfsubject={\loaibaocao\ học phần \hocphan},
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=1
+}
+
+% ---------------- Định dạng tiêu đề chương mục ----------------
+\titleformat{\chapter}[display]
+  {\filcenter\bfseries\fontsize{14}{18}\selectfont}
+  {\MakeUppercase{\chaptertitlename}~\thechapter}{4pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+
+\titleformat{\section}
+  {\bfseries\fontsize{13}{17}\selectfont}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\titleformat{\subsection}
+  {\bfseries\itshape\fontsize{12}{16}\selectfont}{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\titleformat{\subsubsection}
+  {\itshape\fontsize{12}{16}\selectfont}{\thesubsubsection.}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+
+% ---------------- Định dạng mục lục ----------------
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\titlecontents{chapter}[0pt]{\addvspace{6pt}\bfseries}
+  {\chaptername~\thecontentslabel.\enspace}{}{\titlerule*[0.6pc]{.}\contentspage}
+\titlecontents{section}[1.5em]{}
+  {\thecontentslabel.\enspace}{}{\titlerule*[0.6pc]{.}\contentspage}
+\titlecontents{subsection}[3.2em]{}
+  {\thecontentslabel.\enspace}{}{\titlerule*[0.6pc]{.}\contentspage}
+
+% ---------------- Tiêu đề đầu trang và chân trang ----------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Học phần \hocphan}
+\fancyhead[R]{\small\itshape\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptertitlename~\thechapter. #1}{}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\newcommand{\unnumberedchapter}[1]{%
+  \chapter*{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}\markboth{#1}{}}
+
+% =====================================================================
+\begin{document}
+
+% =====================================================================
+%  TRANG BÌA CHÍNH (THEO MẪU TRƯỜNG ĐẠI HỌC CNTT & TRUYỀN THÔNG)
+% =====================================================================
+\begin{titlepage}
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=2.5pt]
+      ($(current page.north west)+(2.5cm,-1.8cm)$) rectangle
+      ($(current page.south east)+(-1.5cm,1.8cm)$);
+    \draw[line width=0.8pt]
+      ($(current page.north west)+(2.65cm,-1.95cm)$) rectangle
+      ($(current page.south east)+(-1.65cm,1.95cm)$);
+  \end{tikzpicture}\par\vspace*{-\baselineskip}
+  
+  \centering\setstretch{1.2}
+  {\fontsize{13}{18}\selectfont\bfseries ĐẠI HỌC THÁI NGUYÊN\par}
+  {\fontsize{14}{19}\selectfont\bfseries \truong\par}
+  {\fontsize{13}{18}\selectfont\bfseries KHOA CÔNG NGHỆ THÔNG TIN\par}
+  \vspace{4pt}\rule{0.45\textwidth}{1.0pt}\par
+  
+  \vspace{1.0cm}
+  \IfFileExists{anh_logo_ictu.jpg}
+    {\includegraphics[width=3.2cm]{anh_logo_ictu.jpg}\par}
+    {\IfFileExists{images/anh_logo_ictu.jpg}
+      {\includegraphics[width=3.2cm]{images/anh_logo_ictu.jpg}\par}
+      {\includegraphics[width=3.2cm]{anh_logo_ictu.jpg}\par}}
+  \vspace{1.0cm}
+  {\fontsize{20}{26}\selectfont\bfseries \loaibaocao\par}
+  \vspace{6pt}
+  {\fontsize{15}{20}\selectfont\bfseries HỌC PHẦN: \MakeUppercase{\hocphan}\par}
+  
+  \vspace{1.2cm}
+  {\fontsize{13}{18}\selectfont\textbf{ĐỀ TÀI:}\par}
+  \vspace{6pt}
+  {\fontsize{15}{21}\selectfont\bfseries \tendetai\par}
+  
+  \vfill
+  \begin{flushleft}
+    \hspace{2.2cm}
+    \begin{tabular}{ll}
+      \textbf{Giảng viên hướng dẫn:} & \giangvien \\
+      \textbf{Nhóm thực hiện:}       & \nhom \\
+      \textbf{Sinh viên thực hiện:}  & 1. \svAten\ (\svAvaitro) \\
+                                     & 2. \svBten\ (\svBvaitro) \\
+                                     & 3. \svCten\ (\svCvaitro) \\
+    \end{tabular}
+  \end{flushleft}
+  
+  \vspace{1.2cm}
+  {\bfseries \MakeUppercase{\diadiem}, \thoigian\par}
+\end{titlepage}
+
+
+% =====================================================================
+%  PHẦN ĐẦU TẬP TÀI LIỆU (ĐÁNH SỐ TRANG LA MÃ)
+% =====================================================================
+\pagenumbering{roman}
+\pagestyle{plain}
+
+% ---------------- Nhận xét của giảng viên hướng dẫn ----------------
+\unnumberedchapter{NHẬN XÉT CỦA GIẢNG VIÊN}
+
+\noindent\textbf{1. Về hình thức trình bày và tính quy chuẩn học thuật:}\\
+\makebox[\linewidth]{\dotfill}\\[4pt]
+\makebox[\linewidth]{\dotfill}\\[4pt]
+\makebox[\linewidth]{\dotfill}
+
+\vspace{0.4cm}
+\noindent\textbf{2. Về nội dung chuyên môn, giải thuật và kết quả thực nghiệm:}\\
+\makebox[\linewidth]{\dotfill}\\[4pt]
+\makebox[\linewidth]{\dotfill}\\[4pt]
+\makebox[\linewidth]{\dotfill}\\[4pt]
+\makebox[\linewidth]{\dotfill}
+
+\vspace{0.4cm}
+\noindent\textbf{3. Về tinh thần làm việc nhóm và tiến độ thực hiện:}\\
+\makebox[\linewidth]{\dotfill}\\[4pt]
+\makebox[\linewidth]{\dotfill}
+
+\vspace{0.4cm}
+\noindent\textbf{4. Điểm đánh giá học phần:}
+\begin{center}
+  \begin{tabular}{|>{\centering\arraybackslash}p{1.2cm}|p{6.0cm}|>{\centering\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{2.5cm}|}
+    \hline
+    \rowcolor{black!8}\textbf{STT} & \textbf{Họ và tên sinh viên} & \textbf{Điểm số} & \textbf{Điểm chữ} \\ \hline
+    1 & \svAten & & \\ \hline
+    2 & \svBten & & \\ \hline
+    3 & \svCten & & \\ \hline
+  \end{tabular}
+\end{center}
+
+\vspace{0.6cm}
+\hfill
+\begin{minipage}{0.48\textwidth}
+  \centering
+  \textit{\diadiem, ngày \dots\ tháng \dots\ năm \dots}\\
+  \textbf{Giảng viên chấm thi}\\
+  \textit{(Ký và ghi rõ họ tên)}\\[1.8cm]
+  \giangvien
+\end{minipage}
+
+% ---------------- Lời cam đoan ----------------
+\unnumberedchapter{LỜI CAM ĐOAN}
+
+Chúng em xin cam đoan rằng toàn bộ nội dung công trình nghiên cứu được trình bày trong bản báo cáo tiểu luận môn học này với đề tài ``\textit{\tendetai}'' là kết quả học tập và nghiên cứu thực nghiệm thực tế do chính tập thể \nhom\ thực hiện dưới sự chỉ dẫn khoa học trực tiếp của Thầy giáo \giangvien.
+
+Các số liệu thực nghiệm, kết quả đo đạc độ chính xác, ma trận nhầm lẫn, thời gian đáp ứng và các kiến trúc đường ống xử lý ngôn ngữ tự nhiên được mô tả trong báo cáo đều được tổng hợp trực tiếp từ mã nguồn thực thi của hệ thống và có khả năng tái lập trong môi trường kỹ thuật tương ứng. Mọi đoạn văn trích dẫn, các định lý toán học, mã nguồn mở kế thừa và hệ thống các văn bản quy phạm pháp luật đều được ghi chú rõ ràng nguồn gốc và dẫn chiếu đầy đủ trong danh mục tài liệu tham khảo theo quy định học thuật của \truong.
+
+Nếu bị phát hiện có bất kỳ sự thiếu trung thực, sao chép trái phép hay vi phạm quy chế liêm chính học thuật nào, nhóm chúng em xin hoàn toàn chịu mọi hình thức kỷ luật trước Bộ môn và Nhà trường.
+
+\vspace{0.8cm}
+\hfill
+\begin{minipage}{0.65\textwidth}
+  \centering
+  \textit{\diadiem, ngày 23 tháng 11 năm 2026}\\
+  \textbf{Đại diện nhóm sinh viên thực hiện}\\
+  \textit{(Ký và ghi rõ họ tên)}\\[2.2cm]
+  \textbf{\svAten}
+\end{minipage}
+
+% ---------------- Lời cảm ơn ----------------
+\unnumberedchapter{LỜI CẢM ƠN}
+
+Để hoàn thành bản báo cáo tiểu luận học phần này cùng hệ thống phần mềm thử nghiệm hoàn chỉnh, trước hết tập thể \nhom\ chúng em xin được bày tỏ lòng tri ân sâu sắc và chân thành nhất tới Thầy giáo \textbf{\giangvien} -- người đã trực tiếp giảng dạy học phần Xử lý Ngôn ngữ Tự nhiên và tận tình hướng dẫn, định hướng khoa học cho nhóm chúng em trong suốt quá trình nghiên cứu và thực hiện đề tài.
+
+Với tri thức chuyên môn sâu rộng cùng sự tâm huyết trong công tác đào tạo, Thầy đã truyền thụ cho chúng em những nền tảng lý luận vững chắc về các mô hình biểu diễn ngôn ngữ, cơ chế nhúng ngữ nghĩa véc-tơ đa chiều và các giải thuật suy luận ngôn ngữ tự nhiên tiên tiến. Đặc biệt, những góp ý sắc bén và định hướng quý báu của Thầy về tính chặt chẽ của bài toán suy luận trong miền pháp lý (Legal NLI), sự nguy hại của hiện tượng ảo giác tri thức (hallucination) trong các mô hình tạo sinh lớn, cùng giải pháp khắc phục bằng cơ chế phản biện tự nhận thức (Reflection Critic) đối chiếu ngược nguyên văn chính là kim chỉ nam soi sáng giúp nhóm từng bước vượt qua các khó khăn kỹ thuật để xây dựng thành công giải pháp có độ chính xác cao và tiệm cận với yêu cầu thực tế.
+
+Đồng thời, nhóm chúng em cũng xin gửi lời cảm ơn chân thành tới Ban Chủ nhiệm Khoa Công nghệ Thông tin, các thầy cô giáo trong Bộ môn và Trường Đại học Công nghệ Thông tin và Truyền thông – Đại học Thái Nguyên đã tạo mọi điều kiện thuận lợi nhất về học thuật và cơ sở vật chất để chúng em có thể nghiên cứu, học tập hiệu quả.
+
+Mặc dù đã đầu tư nhiều thời gian và nỗ lực nghiên cứu, song do tính chất phức tạp, biến động của hệ thống văn bản pháp luật cùng kinh nghiệm thực tế còn hạn chế của sinh viên, bản báo cáo khó tránh khỏi những thiếu sót nhất định. Nhóm chúng em rất mong tiếp tục nhận được những lời chỉ dẫn, ý kiến đóng góp quý báu từ Thầy giáo \textbf{\giangvien} để đề tài ngày một hoàn thiện và có thể ứng dụng hữu ích hơn nữa trong đời sống xã hội.
+
+\vspace{0.8cm}
+\hfill
+\begin{minipage}{0.5\textwidth}
+  \centering
+  \textbf{Tập thể sinh viên \nhom}
+\end{minipage}
+
+% ---------------- Bảng phân công nhiệm vụ ----------------
+\unnumberedchapter{BẢNG PHÂN CÔNG NHIỆM VỤ}
+
+Nhằm đảm bảo chất lượng khoa học, tính đồng bộ của hệ thống phần mềm và tiến độ biên soạn tài liệu, các thành viên trong \nhom\ đã tiến hành phân công trách nhiệm chi tiết theo từng mảng chuyên môn kỹ thuật, thể hiện rõ trong Bảng~\ref{tab:phan_cong_nhiem_vu_nhom10}.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Bảng phân công trách nhiệm chuyên môn và khối lượng thực hiện của Nhóm 10}
+  \label{tab:phan_cong_nhiem_vu_nhom10}
+  \begin{tabularx}{\textwidth}{@{} >{\centering\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{2.0cm} @{}}
+    \toprule
+    \textbf{STT} & \textbf{Họ và tên thành viên} & \textbf{Nội dung công việc đảm nhiệm chính} & \textbf{Đóng góp} \\
+    \midrule
+    1 & \textbf{\svAten} \newline (\svAvaitro) & Nghiên cứu lý thuyết suy luận pháp lý Legal NLI; thiết kế kiến trúc tổng thể 5 tầng của hệ thống; phát triển luồng truy xuất tri thức lai Hybrid Legal RAG; xây dựng tác tử phản biện tự nhận thức Reflection Critic và thuật toán đối sánh xâu con kiểm chứng nguyên văn; chủ trì biên soạn báo cáo học thuật. & 40\% \\
+    \addlinespace
+    2 & \textbf{\svBten} \newline (\svBvaitro) & Nghiên cứu tầng tiếp nhận đa phương thức Document AI (bộ định tuyến tệp nhị phân, tiền xử lý ảnh Grayscale, cân chỉnh góc nghiêng Deskewing, nhị phân hóa thích nghi Otsu, Vision OCR); xây dựng module phân đoạn điều khoản Regex và bộ phát hiện thiếu sót Omission Detector; chuẩn hóa cơ sở dữ liệu luật. & 30\% \\
+    \addlinespace
+    3 & \textbf{\svCten} \newline (\svCvaitro) & Xây dựng tầng tương tác Người trong vòng lặp (HITL Controller) và module lắp ráp tài liệu tự động (Document Assembler); thu thập và xây dựng bộ dữ liệu Golden Dataset 124 mẫu; thực hiện đo đạc định lượng các chỉ số CER, WER, Latency, Precision, Recall, F1 và phân tích ma trận lỗi. & 30\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ---------------- Mục lục và các danh mục ----------------
+\tableofcontents
+\listoftables
+\listoffigures
+
+% ---------------- Danh mục từ viết tắt ----------------
+\unnumberedchapter{DANH MỤC CÁC TỪ VIẾT TẮT}
+
+\begin{table}[H]
+  \centering\small
+  \caption{Danh mục các ký hiệu và từ viết tắt chuyên môn trong báo cáo}
+  \label{tab:danh_muc_viet_tat}
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Từ viết tắt} & \textbf{Thuật ngữ tiếng Anh} & \textbf{Ý nghĩa chuyên ngành tiếng Việt} \\
+    \midrule
+    \textbf{NLP} & Natural Language Processing & Xử lý ngôn ngữ tự nhiên \\
+    \textbf{NLI} & Natural Language Inference & Suy luận ngôn ngữ tự nhiên \\
+    \textbf{Legal NLI} & Legal Natural Language Inference & Suy luận ngôn ngữ tự nhiên trong miền pháp lý \\
+    \textbf{LLM} & Large Language Model & Mô hình ngôn ngữ lớn \\
+    \textbf{RAG} & Retrieval-Augmented Generation & Tạo sinh có tăng cường truy xuất tri thức \\
+    \textbf{OCR} & Optical Character Recognition & Nhận dạng ký tự quang học \\
+    \textbf{Document AI} & Document Artificial Intelligence & Trí tuệ nhân tạo chuyên xử lý tài liệu \\
+    \textbf{HITL} & Human-in-the-Loop & Cơ chế người chuyên môn giám sát trong vòng lặp \\
+    \textbf{CER} & Character Error Rate & Tỷ lệ lỗi nhận dạng ở cấp độ ký tự \\
+    \textbf{WER} & Word Error Rate & Tỷ lệ lỗi nhận dạng ở cấp độ từ \\
+    \textbf{FPR} & False Positive Rate & Tỷ lệ báo động giả (dương tính sai) \\
+    \textbf{RRF} & Reciprocal Rank Fusion & Thuật toán hợp nhất thứ hạng tương hỗ \\
+    \textbf{BLDS} & Bộ luật Dân sự & Bộ luật Dân sự Việt Nam năm 2015 \\
+    \textbf{BLLĐ} & Bộ luật Lao động & Bộ luật Lao động Việt Nam năm 2019 \\
+    \textbf{JSON} & JavaScript Object Notation & Định dạng trao đổi dữ liệu có cấu trúc \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =====================================================================
+%  PHẦN NỘI DUNG CHÍNH (BẮT ĐẦU ĐÁNH SỐ TRANG Ả RẬP)
+% =====================================================================
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% =====================================================================
+%  CHƯƠNG MỞ ĐẦU (ĐƯỢC ĐƯA VÀO MỤC LỤC BÁO CÁO)
+% =====================================================================
+\unnumberedchapter{MỞ ĐẦU}
+
+\section*{1. Bối cảnh thực tiễn và tính cấp thiết của đề tài}
+\addcontentsline{toc}{section}{1. Bối cảnh thực tiễn và tính cấp thiết của đề tài}
+
+Trong cấu trúc kinh tế và xã hội hiện đại tại Việt Nam, hợp đồng giao dịch dân sự và hợp đồng tuyển dụng lao động là hai hình thức văn bản có mật độ xác lập cao nhất, chi phối trực tiếp đến cuộc sống thường nhật của hàng chục triệu người dân và nguồn lực vận hành của mọi tổ chức kinh tế. Theo Điều 385 của Bộ luật Dân sự năm 2015, hợp đồng là sự thỏa thuận giữa các bên về việc xác lập, thay đổi hoặc chấm dứt quyền và nghĩa vụ dân sự. Đặc biệt, trong bối cảnh tốc độ đô thị hóa nhanh chóng và thị trường lao động dịch chuyển linh hoạt, hai loại hình văn bản chiếm tỷ trọng giao kết lớn nhất bao gồm:
+\begin{enumerate}[label=\alph*)]
+  \item \textbf{Hợp đồng thuê nhà ở dân sự:} Chịu sự điều chỉnh đồng thời của Bộ luật Dân sự 2015, Luật Nhà ở 2023 (vừa có hiệu lực thi hành từ ngày 01/08/2024) và khung hợp đồng chuẩn tắc ban hành kèm theo Nghị định số 02/2022/NĐ-CP của Chính phủ. Đây là mối quan hệ giao dịch thiết yếu giữa bên cho thuê và người thuê nhà, thường xuyên tiềm ẩn các xung đột về tiền đặt cọc, quyền đơn phương chấm dứt hợp đồng, trách nhiệm duy tu sửa chữa hư hỏng tài sản và mức giá tiêu thụ năng lượng điện, nước sinh hoạt.
+  \item \textbf{Hợp đồng lao động và hợp đồng thử việc:} Chịu sự ràng buộc nghiêm ngặt của Bộ luật Lao động năm 2019 và Nghị định số 12/2022/NĐ-CP quy định xử phạt vi phạm hành chính. Đây là giao dịch có tính bất đối xứng tự nhiên cao giữa người sử dụng lao động (bên nắm quyền điều hành và kinh tế) và người lao động (bên phụ thuộc). Các tranh chấp thường bùng phát từ việc ép buộc thời gian thử việc quá luật định, giữ bản chính giấy tờ tùy thân, áp đặt tiền phạt vi phạm kỷ luật trái pháp luật, hoặc cài cắm các điều khoản bảo mật thông tin (Non-Disclosure Agreement -- NDA) kèm nghĩa vụ bồi thường phi thực tế.
+\end{enumerate}
+
+Mặc dù giữ vai trò sống còn trong việc bảo vệ quyền lợi hợp pháp của các chủ thể, thực tế tại Việt Nam chỉ ra rằng phần lớn các giao dịch thuê nhà và tuyển dụng lao động cá nhân đều diễn ra trong tình trạng thiếu vắng sự trợ giúp của luật sư chuyên nghiệp. Chi phí tư vấn pháp lý đắt đỏ, quy trình tiếp cận phức tạp và sự bất cân xứng sâu sắc về trình độ hiểu biết pháp luật khiến bên yếu thế thường chấp nhận ký kết các bản hợp đồng soạn sẵn mang tính áp đặt, cài cắm nhiều điều khoản vô hiệu theo luật định hoặc cố tình bỏ sót những quyền lợi cơ bản được pháp luật Nhà nước bảo hộ.
+
+\section*{2. Những hạn chế chí mạng của các mô hình ngôn ngữ lớn khi ứng dụng đơn lẻ}
+\addcontentsline{toc}{section}{2. Những hạn chế chí mạng của các mô hình ngôn ngữ lớn khi ứng dụng đơn lẻ}
+
+Trước làn sóng phát triển vượt bậc của trí tuệ nhân tạo tạo sinh (Generative AI) và các mô hình ngôn ngữ lớn (Large Language Models -- LLM) thương mại như OpenAI GPT-4, Google Gemini hay Anthropic Claude, nhiều người dùng và doanh nghiệp đã cố gắng ứng dụng trực tiếp các mô hình này vào bài toán rà soát và đánh giá rủi ro hợp đồng. Tuy nhiên, khi được triển khai dưới dạng một tác tử đơn lẻ (Single-agent Zero-shot Prompting) trong môi trường lập pháp Việt Nam, các mô hình này bộc lộ những khuyết tật mang tính chất rủi ro pháp lý nghiêm trọng:
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Hiện tượng ảo giác tri thức pháp luật (Legal Hallucination):} LLM tổng quát thường tự tạo lập các điều luật không có thực, viện dẫn sai lệch số hiệu chương điều, hoặc nhầm lẫn giữa các văn bản quy phạm đã bị bãi bỏ với các văn bản luật mới ban hành. Điển hình như việc trích dẫn quy định về bảo trì nhà chung cư theo Luật Nhà ở 2014 thay vì cập nhật quy định của Luật Nhà ở 2023, dẫn đến những kết luận thẩm định sai lệch hoàn toàn về mặt pháp lý thực định.
+  \item \textbf{Thiếu năng lực đối chứng nguyên văn (Lack of Verbatim Alignment):} Các mô hình sinh ngôn ngữ lớn hoạt động dựa trên cơ chế phân phối xác suất từ tiếp theo, do đó chúng có xu hướng tóm tắt hoặc viết lại nội dung điều khoản bị nghi ngờ theo ý hiểu trừu tượng của mô hình thay vì giữ nguyên văn bản gốc. Khi tiến hành cảnh báo vi phạm, mô hình thường xuyên trích dẫn một câu văn hoàn toàn không xuất hiện trong hợp đồng, khiến tỷ lệ báo động giả (False Positive Rate -- FPR) tăng cao vượt ngưỡng chấp nhận trong thẩm định chuyên nghiệp.
+  \item \textbf{Khủng hoảng xử lý đầu vào đa phương thức và bùng nổ chi phí (Token Explosion):} Hợp đồng trong đời sống thực tế phần lớn tồn tại dưới dạng hình ảnh chụp điện thoại bị nghiêng lệch, thiếu sáng, hoặc tệp PDF quét độ phân giải thấp. Việc truyền tải trực tiếp các tệp dữ liệu phi cấu trúc này vào LLM thị giác mà không qua các bước tiền xử lý khử nhiễu quang học dẫn đến tỷ lệ lỗi nhận dạng ký tự (CER) nghiêm trọng, đồng thời gây tiêu tốn tài nguyên tính toán và chi phí API khổng lồ do bùng nổ token.
+  \item \textbf{Sự bất lực trước các khiếm khuyết do bỏ sót điều khoản (Omission Defects):} Các mô hình đọc hiểu truyền thống chỉ phân tích các câu từ hiện hữu trên trang giấy. Khi một hợp đồng cố tình lược bỏ các điều khoản bắt buộc phải có theo luật định (ví dụ: lược bỏ nghĩa vụ thông báo trước 30 ngày khi chấm dứt hợp đồng thuê nhà theo Nghị định 02/2022/NĐ-CP), LLM đơn lẻ hoàn toàn không có khả năng phát hiện lỗ hổng này.
+\end{enumerate}
+
+\section*{3. Mục tiêu nghiên cứu và giải pháp đề xuất}
+\addcontentsline{toc}{section}{3. Mục tiêu nghiên cứu và giải pháp đề xuất}
+
+Để khắc phục triệt để các hạn chế mang tính cốt tử nêu trên, đề tài tập trung nghiên cứu và xây dựng \textbf{NLP333} -- một hệ sinh thái xử lý ngôn ngữ tự nhiên 5 tầng chuyên sâu, kết hợp chặt chẽ giữa Trí tuệ nhân tạo xử lý tài liệu (Document AI), Kỹ thuật truy xuất tăng cường lai (Hybrid Legal RAG) và Cơ chế phản biện tự nhận thức (Reflection Critic) có sự giám sát của con người (Human-in-the-Loop).
+
+Hệ thống được thiết kế nhằm đạt được các mục tiêu khoa học và thực tiễn cụ thể:
+\begin{itemize}
+  \item Xây dựng tầng tiếp nhận đa phương thức vững chắc, tự động nhận diện chữ ký nhị phân (Magic Bytes), ứng dụng giải thuật nhị phân hóa thích nghi Otsu và cân chỉnh góc nghiêng trang văn bản nhằm hạ thấp tỷ lệ sai số ký tự (CER/WER) của khối Vision OCR xuống mức tối thiểu.
+  \item Hiện thực hóa giải thuật phân đoạn điều khoản tự động dựa trên cú pháp lập pháp Việt Nam; tích hợp mô hình căn chỉnh véc-tơ không gian (Canonical Baseline Alignment) và bộ phát hiện thiếu sót điều khoản (Omission Detector) bám sát cấu trúc 12 điều khoản quy chuẩn của Nghị định số 02/2022/NĐ-CP.
+  \item Xây dựng cơ chế truy xuất tri thức pháp lý lai (Hybrid Legal RAG), kết hợp giải thuật xác suất từ vựng thưa Okapi BM25 với véc-tơ ngữ nghĩa dày đặc và thuật toán hợp nhất thứ hạng Reciprocal Rank Fusion (RRF), giúp định vị chính xác căn cứ luật thực định mà không bị trôi dạt ngữ cảnh.
+  \item Thiết kế kiến trúc liên minh đa tác tử phân quyền với lõi là tác tử phản biện tự nhận thức (\texttt{ReflectionCritic}). Tác tử này áp dụng thuật toán đối sánh xâu con chính xác (Exact Substring Matching) kết hợp tỷ lệ mờ Levenshtein nhằm kiểm chứng ngược tính hiện hữu nguyên văn của trích dẫn chứng cứ, kéo giảm tỷ lệ báo động sai (FPR) từ 14.3\% xuống dưới 1.5\%.
+  \item Tích hợp cơ chế can thiệp của con người trong vòng lặp (HITL) cùng bộ tổng hợp tài liệu tự động (\texttt{DocumentAssembler}), cho phép người dùng xem xét, phê duyệt từng sửa đổi và xuất ra hai phiên bản tài liệu chuẩn mực: Bản đánh dấu thay đổi pháp lý (Redline Mode) và Bản hợp đồng sạch hoàn chỉnh sẵn sàng ký kết (Clean Document).
+\end{itemize}
+
+\section*{4. Đối tượng và phạm vi nghiên cứu của đề tài}
+\addcontentsline{toc}{section}{4. Đối tượng và phạm vi nghiên cứu của đề tài}
+
+\textbf{Đối tượng nghiên cứu:} Đề tài tập trung nghiên cứu cấu trúc ngữ nghĩa, đặc trưng lập pháp và mô hình suy luận logic tự nhiên trong các văn bản giao dịch hợp đồng tiếng Việt. Về mặt dữ liệu thực nghiệm, đối tượng khảo sát trực tiếp là tập hợp các hợp đồng thuê nhà ở dân sự và hợp đồng lao động/thử việc thu thập từ thực tiễn và được chuẩn hóa thành bộ dữ liệu kiểm thử (Golden Dataset) gồm 124 mẫu tài liệu đa dạng.
+
+\textbf{Phạm vi lập pháp điều chỉnh:} Hệ thống giới hạn phạm vi căn cứ pháp lý và đối chiếu tri thức thực nghiệm trên hệ thống các văn bản quy phạm pháp luật đang có hiệu lực thi hành tại Việt Nam tính đến năm 2026, bao gồm:
+\begin{itemize}
+  \item \textbf{Bộ luật Dân sự năm 2015 (Luật số 91/2015/QH13):} Cung cấp hệ thống nguyên tắc giao dịch dân sự, nguyên tắc tự do giao kết, điều kiện có hiệu lực của giao dịch dân sự và chế định vô hiệu do vi phạm điều cấm của luật hoặc trái đạo đức xã hội (Điều 117, Điều 122, Điều 123, Điều 385 và Điều 472).
+  \item \textbf{Luật Nhà ở năm 2023 (Luật số 27/2023/QH15):} Điều chỉnh trực tiếp các quyền và nghĩa vụ trong quan hệ thuê nhà ở, quy định về bảo trì tài sản gắn liền, thủ tục đơn phương chấm dứt hợp đồng và thời hạn báo trước tối thiểu (Điều 131, Điều 132 và Điều 133).
+  \item \textbf{Nghị định số 02/2022/NĐ-CP của Chính phủ:} Quy định chi tiết thi hành Luật Kinh doanh bất động sản, cung cấp mẫu hợp đồng chuẩn quy chuẩn gồm 12 nhóm điều khoản làm hệ quy chiếu phát hiện thiếu sót (Omission Detection).
+  \item \textbf{Bộ luật Lao động năm 2019 (Luật số 45/2019/QH14):} Điều chỉnh quan hệ thuê mướn lao động, quy định các hành vi người sử dụng lao động không được làm khi giao kết hợp đồng, giới hạn thời gian thử việc, các trường hợp tạm hoãn và đơn phương chấm dứt hợp đồng hợp pháp (Điều 17, Điều 24, Điều 25, Điều 35, Điều 36 và Điều 102).
+  \item \textbf{Nghị định số 12/2022/NĐ-CP của Chính phủ:} Cung cấp các mức phạt vi phạm hành chính cụ thể trong lĩnh vực lao động, làm cơ sở định lượng rủi ro kinh tế cho các bên tham gia giao kết.
+\end{itemize}
+
+\section*{5. Phương pháp nghiên cứu áp dụng}
+\addcontentsline{toc}{section}{5. Phương pháp nghiên cứu áp dụng}
+
+Đề tài áp dụng kết hợp chặt chẽ giữa phương pháp nghiên cứu lý thuyết hệ thống và phương pháp thực nghiệm kỹ thuật phần mềm:
+\begin{itemize}
+  \item \textbf{Phương pháp mô hình hóa toán học:} Định nghĩa hình thức bài toán Legal NLI dưới dạng bài toán phân loại ba lớp (Entailment, Contradiction, Neutral); thiết lập bài toán nhị phân hóa ảnh tối ưu bằng hàm phương sai giữa hai lớp của Otsu; mô hình hóa quy hoạch động đo khoảng cách chỉnh sửa Levenshtein cho bài toán đánh giá chất lượng nhận dạng ký tự quang học.
+  \item \textbf{Phương pháp xây dựng cơ sở tri thức chuyên gia:} Số hóa, cấu trúc hóa 44 quy tắc xử phạt và phân loại rủi ro pháp lý thành tệp dữ liệu JSON chuẩn mực với 11 trường thông tin chi tiết kèm đường dẫn dẫn chứng văn bản gốc tại Cổng thông tin điện tử Pháp điển Việt Nam (\texttt{vbpl.vn}).
+  \item \textbf{Phương pháp thực nghiệm đối sánh:} Triển khai kiểm thử độc lập trên bộ dữ liệu chuẩn 124 mẫu hợp đồng, tiến hành so sánh đối chứng hiệu năng giữa các kiến trúc truy xuất đơn lẻ (Sparse BM25, Dense Retrieval) với kiến trúc lai (Hybrid RAG), đồng thời kiểm chứng vai trò giảm thiểu tỷ lệ báo động giả (FPR) của tác tử phản biện tự nhận thức Reflection Critic.
+\end{itemize}
+
+\section*{6. Cấu trúc tổng thể của bản báo cáo}
+\addcontentsline{toc}{section}{6. Cấu trúc tổng thể của bản báo cáo}
+
+Bản báo cáo tiểu luận môn học được kết cấu một cách khoa học, chặt chẽ và toàn diện gồm 3 chương nội dung chính cùng phần Mở đầu, Kết luận và Tài liệu tham khảo:
+\begin{itemize}
+  \item \textbf{Chương 1: Cơ sở lý thuyết} -- Khảo sát tổng quan bản chất ngôn ngữ pháp lý tiếng Việt; cơ chế chú ý và Transformer; hiện tượng ảo giác; phân tích sâu lý thuyết Document AI, xử lý ảnh nâng cao và nhận dạng ký tự quang học; phân đoạn điều khoản và phát hiện thiếu sót; truy xuất lai Hybrid RAG (BM25, Dense, RRF); và kiến trúc đa tác tử phản biện nguyên văn.
+  \item \textbf{Chương 2: Mô hình và phương pháp xây dựng hệ thống} -- Phân tích chi tiết bài toán, yêu cầu chức năng và phi chức năng; thiết kế cơ sở tri thức 44 quy tắc và bộ dữ liệu kiểm thử vàng 124 mẫu; mô tả kiến trúc tổng thể 5 tầng của hệ thống NLP333 kèm kịch bản đàm phán 3 bước theo 3 góc nhìn; và quy chuẩn tổ chức mã nguồn, quản lý schema Pydantic.
+  \item \textbf{Chương 3: Kết quả thực nghiệm và đánh giá hệ thống} -- Mô tả kịch bản thực nghiệm, hệ thống các độ đo đánh giá; phân tích định lượng kết quả đối sánh giữa PhoBERT-base, Qwen2.5-7B-Instruct và kiến trúc đề xuất NLP333; đánh giá chất lượng sinh điều khoản sửa đổi; trực quan hóa giao diện Streamlit; và mổ xẻ các tình huống thử nghiệm thực tế cùng phân tích trường hợp biên.
+  \item \textbf{Kết luận và hướng phát triển} -- Tổng kết các thành quả khoa học và giá trị thực tiễn, phân tích hạn chế kỹ thuật hiện tại và đề xuất lộ trình phát triển trong tương lai.
+\end{itemize}
+
+% =====================================================================
+%  CHƯƠNG 1: CƠ SỞ LÝ THUYẾT
+% =====================================================================
+\chapter{CƠ SỞ LÝ THUYẾT}
+
+\section{Khái niệm xử lý ngôn ngữ tự nhiên và mô hình ngôn ngữ lớn}
+
+\subsection{Tổng quan về Xử lý Ngôn ngữ Tự nhiên và tiến trình phát triển}
+
+Xử lý Ngôn ngữ Tự nhiên (Natural Language Processing -- NLP) là một phân ngành giao thoa chuyên sâu giữa Khoa học Máy tính, Trí tuệ Nhân tạo và Ngôn ngữ học Tính toán, tập trung nghiên cứu các mô hình giải thuật cho phép máy tính có khả năng tiếp nhận, phân tích cú pháp, giải mã ngữ nghĩa và tạo sinh ngôn ngữ của con người một cách tự nhiên. Lịch sử tiến hóa của NLP đã trải qua ba kỷ nguyên phương pháp luận mang tính đột phá: Kỷ nguyên dựa trên hệ thống luật chuyên gia (Rule-based Systems), Kỷ nguyên mô hình học máy thống kê (Statistical NLP với các thuật toán N-gram, Naive Bayes, Hidden Markov Models và Support Vector Machines), và Kỷ nguyên học sâu hiện đại (Deep Learning NLP) dựa trên các mạng nơ-ron hồi quy và cơ chế chú ý.
+
+Trong kỷ nguyên học sâu ban đầu, các mô hình hồi quy như Recurrent Neural Networks (RNN), Long Short-Term Memory (LSTM) và Gated Recurrent Units (GRU) từng đóng vai trò chủ đạo nhờ khả năng nắm bắt thông tin chuỗi theo thời gian. Tuy nhiên, kiến trúc tuần tự nội tại của RNN gặp phải hai rào cản kỹ thuật nghiêm trọng:
+\begin{enumerate}[label=\alph*)]
+  \item \textbf{Hiện tượng suy giảm gradient (Vanishing and Exploding Gradient):} Khi xử lý các chuỗi văn bản pháp lý có độ dài lớn gồm hàng trăm âm tiết trong một điều khoản, tín hiệu gradient lan truyền ngược bị triệt tiêu dần, khiến mô hình mất khả năng ghi nhớ các mối liên hệ ngữ nghĩa tầm xa (Long-range Dependencies).
+  \item \textbf{Tính bất khả trong tính toán song song:} Do trạng thái ẩn tại bước thời gian $h_t$ phụ thuộc chặt chẽ vào trạng thái ẩn trước đó $h_{t-1}$, quá trình huấn luyện buộc phải thực thi tuần tự, không thể tận dụng được năng lực tính toán song song quy mô lớn của các bộ xử lý đồ họa hiện đại (GPU/TPU).
+\end{enumerate}
+
+\subsection{Cơ chế chú ý (Self-Attention) và kiến trúc Transformer}
+
+Sự ra đời của kiến trúc Transformer dựa hoàn toàn trên cơ chế tự chú ý (Self-Attention Mechanism) đã khắc phục triệt để các giới hạn cố hữu của mạng nơ-ron hồi quy. Cơ chế tự chú ý cho phép mô hình tính toán mối quan hệ phụ thuộc lẫn nhau giữa mọi cặp từ trong câu văn mà không phụ thuộc vào khoảng cách không gian giữa chúng trên văn bản.
+
+Về mặt toán học, với một chuỗi đầu vào gồm $n$ từ đã được ánh xạ thành ma trận véc-tơ $\mathbf{X} \in \mathbb{R}^{n \times d_{\text{model}}}$, mô hình thực hiện các phép chiếu tuyến tính để tạo thành ba ma trận đại diện: Ma trận Truy vấn ($\mathbf{Q} \in \mathbb{R}^{n \times d_k}$), Ma trận Khóa ($\mathbf{K} \in \mathbb{R}^{n \times d_k}$) và Ma trận Giá trị ($\mathbf{V} \in \mathbb{R}^{n \times d_v}$) thông qua các ma trận trọng số khả chuyển $\mathbf{W}^Q, \mathbf{W}^K, \mathbf{W}^V$:
+\begin{equation}
+  \mathbf{Q} = \mathbf{X}\mathbf{W}^Q, \quad \mathbf{K} = \mathbf{X}\mathbf{W}^K, \quad \mathbf{V} = \mathbf{X}\mathbf{W}^V
+\end{equation}
+
+Hàm tự chú ý theo tích vô hướng có tỷ lệ (Scaled Dot-Product Attention) được tính toán theo công thức cốt lõi:
+\begin{equation}
+  \text{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \text{softmax}\left( \frac{\mathbf{Q}\mathbf{K}^T}{\sqrt{d_k}} \right)\mathbf{V}
+\end{equation}
+trong đó đại lượng $\sqrt{d_k}$ đóng vai trò là hệ số tỷ lệ co giãn nhằm triệt tiêu hiện tượng giá trị tích vô hướng quá lớn khi số chiều $d_k$ cao, ngăn ngừa hàm softmax rơi vào các vùng bão hòa có đạo hàm cực tiểu.
+
+Để mô hình có thể đồng thời chú ý tới các khía cạnh ngữ nghĩa khác nhau tại các vị trí không gian biểu diễn độc lập, kiến trúc Transformer mở rộng thành Cơ chế chú ý đa đầu (Multi-Head Attention -- MHA). Cơ chế này phân chia không gian biểu diễn thành $h$ đầu chú ý song song:
+\begin{equation}
+  \text{MultiHead}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \text{Concat}(\text{head}_1, \text{head}_2, \dots, \text{head}_h)\mathbf{W}^O
+\end{equation}
+với từng đầu chú ý thành phần được định nghĩa bởi:
+\begin{equation}
+  \text{head}_i = \text{Attention}\left(\mathbf{Q}\mathbf{W}_i^Q, \mathbf{K}\mathbf{W}_i^K, \mathbf{V}\mathbf{W}_i^V\right)
+\end{equation}
+trong đó $\mathbf{W}_i^Q \in \mathbb{R}^{d_{\text{model}} \times d_k}$, $\mathbf{W}_i^K \in \mathbb{R}^{d_{\text{model}} \times d_k}$, $\mathbf{W}_i^V \in \mathbb{R}^{d_{\text{model}} \times d_v}$ và $\mathbf{W}^O \in \mathbb{R}^{h d_v \times d_{\text{model}}}$.
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.92\textwidth}{
+    \centering
+    \vspace{0.3cm}
+    \textbf{SƠ ĐỒ NGUYÊN LÝ CƠ CHẾ CHÚ Ý ĐA ĐẦU (MULTI-HEAD ATTENTION)}\\[0.2cm]
+    \small
+    \begin{tikzpicture}[node distance=1.1cm, auto, >=Stealth]
+      \node [rectangle, draw, fill=blue!10, text width=2.5cm, align=center] (inputs) {\textbf{Đầu vào $X$}\\$\mathbb{R}^{n \times d_{\text{model}}}$};
+      
+      \node [rectangle, draw, fill=yellow!20, text width=1.8cm, align=center, above left=0.8cm and 1.2cm of inputs] (q) {Truy vấn $\mathbf{Q}$\\$\mathbf{X}\mathbf{W}^Q$};
+      \node [rectangle, draw, fill=yellow!20, text width=1.8cm, align=center, above=0.8cm of inputs] (k) {Khóa $\mathbf{K}$\\$\mathbf{X}\mathbf{W}^K$};
+      \node [rectangle, draw, fill=yellow!20, text width=1.8cm, align=center, above right=0.8cm and 1.2cm of inputs] (v) {Giá trị $\mathbf{V}$\\$\mathbf{X}\mathbf{W}^V$};
+      
+      \node [rectangle, draw, fill=orange!20, text width=7.0cm, align=center, above=1.0cm of k] (matmul) {\textbf{Tích vô hướng có tỷ lệ}\\$\text{softmax}(\mathbf{Q}\mathbf{K}^T / \sqrt{d_k})\mathbf{V}$};
+      
+      \node [rectangle, draw, fill=green!20, text width=7.0cm, align=center, above=0.8cm of matmul] (concat) {\textbf{Hợp nhất đa đầu và Chiếu tuyến tính}\\$\text{Concat}(\text{head}_1, \dots, \text{head}_h)\mathbf{W}^O$};
+      
+      \node [rectangle, draw, fill=purple!20, text width=4.0cm, align=center, above=0.8cm of concat] (output) {\textbf{Đầu ra biểu diễn đa chiều}};
+      
+      \draw [->, thick] (inputs) -| (q);
+      \draw [->, thick] (inputs) -- (k);
+      \draw [->, thick] (inputs) -| (v);
+      \draw [->, thick] (q) |- (matmul);
+      \draw [->, thick] (k) -- (matmul);
+      \draw [->, thick] (v) |- (matmul);
+      \draw [->, thick] (matmul) -- node[right, font=\scriptsize] {Ghép $h$ đầu} (concat);
+      \draw [->, thick] (concat) -- (output);
+    \end{tikzpicture}
+    \vspace{0.3cm}
+  }}
+  \caption{Kiến trúc toán học của cơ chế tự chú ý đa đầu trong khối giải mã ngữ nghĩa}
+  \label{fig:mha_architecture}
+\end{figure}
+
+\subsection{Mô hình ngôn ngữ lớn và mô hình nền tảng đa phương thức}
+
+Dựa trên nền tảng của kiến trúc Transformer, việc mở rộng quy mô tham số (Scaling Laws) lên hàng tỷ đến hàng nghìn tỷ trọng số kết hợp với kho ngữ liệu huấn luyện khổng lồ đã khai sinh ra các Mô hình Ngôn ngữ Lớn (Large Language Models -- LLM). Các mô hình này thể hiện năng lực suy luận nổi trội (Emergent Abilities) như khả năng học trong ngữ cảnh (In-Context Learning), suy luận từng bước (Chain-of-Thought Prompting) và tuân thủ chỉ thị phức tạp.
+
+Đặc biệt, sự mở rộng từ mô hình ngôn ngữ đơn phương thức sang Mô hình Nền tảng Đa phương thức (Multimodal Foundation Models) cho phép mạng nơ-ron tiếp nhận đồng thời cả văn bản và tín hiệu thị giác (Vision-Language Models -- VLM). Kiến trúc VLM tiêu chuẩn tích hợp một bộ mã hóa thị giác (thường là Vision Transformer -- ViT) để chuyển hóa lưới điểm ảnh (pixel patches) của trang tài liệu thành chuỗi các véc-tơ nhúng thị giác (Visual Tokens), sau đó ánh xạ vào cùng không gian tiềm ẩn (Latent Space) của mô hình ngôn ngữ thông qua một bộ chuyển đổi thích ứng (Linear Projection hoặc Perceiver Resampler). Nhờ đó, mô hình có khả năng hiểu cấu trúc trực quan của trang hợp đồng, nhận biết mối quan hệ bảng biểu, con dấu và chữ ký tay.
+
+\subsection{Hiện tượng ảo giác thông tin trong lĩnh vực pháp lý}
+
+Mặc dù sở hữu năng lực tạo sinh ngôn ngữ vượt bậc, các mô hình LLM đơn lẻ đối mặt với một vấn đề mang tính cố hữu: Hiện tượng ảo giác thông tin (Hallucination). Về bản chất lý thuyết thông tin, LLM là các mô hình tối ưu hóa xác suất hợp lý cực đại (Maximum Likelihood Estimation) nhằm dự đoán từ tiếp theo $y_t$ dựa trên ngữ cảnh đã biết $y_{<t}$:
+\begin{equation}
+  P(Y|X) = \prod_{t=1}^T P(y_t | y_1, y_2, \dots, y_{t-1}, X)
+\end{equation}
+
+Mô hình không được thiết kế để phân biệt giữa tính đúng đắn chân lý khách quan và tính mượt mà về mặt ngữ pháp thống kê. Khi phân tích các văn bản luật pháp có tính chuẩn xác tuyệt đối, hiện tượng ảo giác thường biểu hiện dưới ba dạng rủi ro:
+\begin{itemize}
+  \item \textbf{Ảo giác trích dẫn căn cứ luật (Statutory Hallucination):} Mô hình tự động tạo ra số hiệu văn bản luật không tồn tại trong hệ thống văn bản quy phạm pháp luật (ví dụ: tự sáng chế ra một Nghị định quy định mức bồi thường vi phạm hợp đồng).
+  \item \textbf{Ảo giác hiệu lực văn bản (Temporal/Status Hallucination):} Áp dụng các quy định đã bị bãi bỏ hoặc sửa đổi thay vì văn bản hiện hành (như viện dẫn quy định về thời hạn hợp đồng thuê nhà theo Luật Nhà ở 2014 đã hết hiệu lực, thay vì áp dụng Luật Nhà ở 2023).
+  \item \textbf{Ảo giác chứng cứ nguyên văn (Verbatim Fabrication):} Mô hình tự suy diễn thêm các câu từ mang tính ép buộc hoặc vi phạm và khẳng định câu văn đó nằm trong hợp đồng của người dùng, dẫn đến kết luận cảnh báo sai lầm nghiêm trọng.
+\end{itemize}
+
+\section{Xử lý tài liệu đa phương thức và phân đoạn văn bản}
+
+\subsection{Tiền xử lý ảnh tài liệu quét và nhận diện định dạng nhị phân}
+
+Trong thực tiễn thẩm định hợp đồng, dữ liệu đầu vào hệ thống đa dạng và không đồng nhất về định dạng vật lý: từ văn bản số hóa (.docx, .txt), tệp PDF kỹ thuật số (Digital PDF) chứa lớp văn bản véc-tơ, cho đến tệp PDF dạng quét (Scanned PDF) và các tệp hình ảnh chụp quang học (.png, .jpg) có độ phân giải và chất lượng ánh sáng biến động. 
+
+Để đảm bảo hệ thống kích hoạt chính xác đường ống xử lý tối ưu mà không phụ thuộc vào đuôi mở rộng tập tin thường xuyên bị giả mạo, hệ thống NLP333 triển khai cơ chế kiểm tra chữ ký nhị phân ở cấp độ byte (Magic Bytes Header Inspection). Hàm xác thực định dạng nhị phân $\Phi_{\text{format}}(B)$ với mảng byte đầu vào $B$ được định nghĩa:
+\begin{equation}
+  \Phi_{\text{format}}(B) = \begin{cases}
+    \text{PDF} & \text{khi } B[0..3] = \text{\texttt{[0x25, 0x50, 0x44, 0x46]}} \quad (\text{\texttt{\%PDF}}) \\
+    \text{PNG} & \text{khi } B[0..7] = \text{\texttt{[0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]}} \\
+    \text{JPEG} & \text{khi } B[0..2] = \text{\texttt{[0xFF, 0xD8, 0xFF]}} \\
+    \text{DOCX} & \text{khi } B[0..3] = \text{\texttt{[0x50, 0x4B, 0x03, 0x04]}} \quad (\text{\texttt{PK..}}) \\
+    \text{TEXT} & \text{khi toàn bộ mảng byte là chuỗi UTF-8 hợp lệ không chứa ký tự điều khiển lạ}
+  \end{cases}
+\end{equation}
+
+Đối với tài liệu dạng hình ảnh hoặc bản quét, module tiền xử lý ảnh \texttt{ImagePreprocessor} thực hiện chuỗi giải thuật xử lý tín hiệu quang học tuần tự:
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Chuyển đổi mức xám (Grayscale Conversion):} Loại bỏ thông tin màu sắc gây nhiễu, chuyển đổi ảnh ba kênh RGB thành ma trận mức xám một kênh:
+  \begin{equation}
+    I_{\text{gray}}(x, y) = 0.299 \cdot R(x, y) + 0.587 \cdot G(x, y) + 0.114 \cdot B(x, y)
+  \end{equation}
+  \item \textbf{Cân chỉnh góc nghiêng tự động (Deskewing):} Sử dụng phép biến đổi Hough (Hough Transform) hoặc tìm kiếm hộp bao diện tích nhỏ nhất (Minimum Area Bounding Box) trên các cụm điểm ảnh chữ để xác định góc nghiêng $\theta$. Khi phát hiện $|\theta| \ge 0.5^\circ$, ảnh được xoay ngược một góc $-\theta$ theo ma trận biến đổi Affine để đưa dòng văn bản về phương nằm ngang chuẩn mực:
+  \begin{equation}
+    \begin{bmatrix} x' \\ y' \end{bmatrix} = \begin{bmatrix} \cos(-\theta) & -\sin(-\theta) \\ \sin(-\theta) & \cos(-\theta) \end{bmatrix} \begin{bmatrix} x - x_c \\ y - y_c \end{bmatrix} + \begin{bmatrix} x_c \\ y_c \end{bmatrix}
+  \end{equation}
+  \item \textbf{Nhị phân hóa cục bộ thích nghi Otsu (Otsu's Adaptive Thresholding):} Thuật toán quét toàn bộ dải mức xám từ $0$ đến $L-1$ ($L=256$) để tìm kiếm ngưỡng phân tách tối ưu $t^*$ nhằm tối đa hóa phương sai giữa hai phân lớp điểm ảnh nền ($\mathcal{C}_0$) và điểm ảnh nét chữ ($\mathcal{C}_1$):
+  \begin{equation}
+    t^* = \arg\max_{0 \le t < L} \sigma_B^2(t) = \arg\max_{0 \le t < L} \left[ \omega_0(t)\omega_1(t) \left( \mu_0(t) - \mu_1(t) \right)^2 \right]
+  \end{equation}
+  trong đó $\omega_0(t), \omega_1(t)$ là xác suất tích lũy của hai lớp và $\mu_0(t), \mu_1(t)$ là cường độ xám trung bình của từng lớp tại ngưỡng $t$.
+\end{enumerate}
+
+\subsection{Nhận dạng ký tự quang học thị giác và độ đo sai số Levenshtein}
+
+Nhận dạng ký tự quang học tiếng Việt là một bài toán phức tạp do hệ thống chữ Quốc ngữ sở hữu 89 ký tự có dấu thanh âm và dấu mũ tinh tế (như dấu hỏi, ngã, sắc, huyền, nặng, dấu mũ trên các nguyên âm â, ê, ô, dấu móc trên ư, ơ). Việc mất nét hoặc dính nét trong quá trình quét ảnh rất dễ làm biến đổi hoàn toàn nghĩa pháp lý của từ ngữ (ví dụ: nhầm lẫn giữa ``được'' và ``dược'', ``đã thanh toán'' và ``đá thanh toán'').
+
+Module \texttt{VisionOCRClient} áp dụng mô hình nhận dạng thị giác đa phương thức kết hợp giải mã chuỗi ký tự. Để lượng hóa độ tin cậy của tầng nhận dạng ký tự quang học, hệ thống triển khai giải thuật quy hoạch động tính toán Khoảng cách hiệu chỉnh Levenshtein (Levenshtein Edit Distance) giữa chuỗi ký tự nhận dạng $T_{\text{hyp}}$ độ dài $m$ và chuỗi văn bản gốc chuẩn xác $T_{\text{ref}}$ độ dài $n$. Bảng ma trận quy hoạch động $D \in \mathbb{R}^{(n+1) \times (m+1)}$ được định nghĩa theo hệ thức truy hồi chuẩn mực:
+\begin{equation}
+  D(i, j) = \begin{cases}
+    i, & \text{khi } j = 0 \\
+    j, & \text{khi } i = 0 \\
+    D(i-1, j-1), & \text{khi } T_{\text{ref}}[i] = T_{\text{hyp}}[j] \\
+    1 + \min\left\{ D(i-1, j),\, D(i, j-1),\, D(i-1, j-1) \right\}, & \text{khi } T_{\text{ref}}[i] \neq T_{\text{hyp}}[j]
+  \end{cases}
+\end{equation}
+trong đó ba đối số trong hàm $\min$ lần lượt tương ứng với ba phép biến đổi nguyên tử: Phép Xóa ($D(i-1, j)$), Phép Chèn ($D(i, j-1)$), và Phép Thay thế ($D(i-1, j-1)$).
+
+Từ ma trận khoảng cách tối ưu $D(n, m)$, hai đại lượng đánh giá sai số tiêu chuẩn trong xử lý tài liệu quang học được xác định:
+\begin{equation}
+  \text{CER} = \frac{S_c + D_c + I_c}{N_c}, \quad \text{WER} = \frac{S_w + D_w + I_w}{N_w}
+\end{equation}
+trong đó $\text{CER}$ là Tỷ lệ lỗi ký tự (Character Error Rate) và $\text{WER}$ là Tỷ lệ lỗi từ (Word Error Rate); $S, D, I$ là tổng số thao tác thay thế, xóa bỏ, chèn thêm; $N_c$ và $N_w$ là tổng số ký tự và tổng số từ trong văn bản đối chuẩn.
+
+\subsection{Thuật toán phân đoạn điều khoản hợp đồng dựa trên biểu thức quy phạm}
+
+Văn bản hợp đồng pháp lý tiếng Việt tuân thủ quy chuẩn kỹ thuật soạn thảo văn bản quy phạm hành chính, trong đó các thỏa thuận được cấu trúc thành từng Điều, Khoản và Điểm. Module \texttt{ClauseSegmenter} áp dụng giải thuật phân đoạn văn bản dựa trên tập biểu thức chính quy chuẩn mực:
+\begin{equation}
+  \mathcal{R}_{\text{clause}} = \texttt{r"(\^{}|\textbackslash n)\textbackslash s*(Điều|Khoản|Mục)\textbackslash s+(\textbackslash d+|[IVXLCDM]+)[\textbackslash.:\textbackslash s\textbackslash -]"}
+\end{equation}
+
+Thuật toán quét toàn bộ chuỗi văn bản theo thứ tự xuất hiện, xác định tọa độ biên giới dòng (Line Spans) và tách văn bản thành một tập hợp gồm $N$ đối tượng điều khoản có cấu trúc:
+\begin{equation}
+  \mathcal{C} = \left\{ C_i = \langle \text{index}_i, \text{title}_i, \text{content}_i, \text{span}_i \rangle \right\}_{i=1}^N
+\end{equation}
+Việc đóng gói nguyên vẹn trường \texttt{content} của từng điều khoản là tiền đề bắt buộc để đảm bảo cơ chế phản biện ngược (\texttt{ReflectionCritic}) có thể đối chiếu trích dẫn mà không bị mất mát ngữ cảnh.
+
+\subsection{Cosine Similarity trên không gian véc-tơ và phương pháp phát hiện điều khoản bị lược bỏ}
+
+Một thách thức lớn trong thẩm định hợp đồng là các bên soạn thảo thường cố tình lược bỏ các nghĩa vụ bắt buộc do Nhà nước quy định nhằm tước đoạt quyền lợi của bên yếu thế. Để phát hiện sự vắng mặt mang tính vi phạm này, hệ thống triển khai cơ chế \textbf{Phát hiện điều khoản thiếu sót (Omission Detection)}.
+
+Gọi $\mathcal{B} = \{B_1, B_2, \dots, B_M\}$ là tập hợp $M$ điều khoản quy chuẩn bắt buộc theo khuôn mẫu của Nghị định số 02/2022/NĐ-CP (đối với hợp đồng thuê nhà) hoặc Bộ luật Lao động 2019 (đối với hợp đồng lao động). Hệ thống chuyển đổi nội dung văn bản của các điều khoản thực tế $C_i \in \mathcal{C}$ và các điều khoản chuẩn $B_j \in \mathcal{B}$ thành các véc-tơ nhúng ngữ nghĩa $\vec{u}_i, \vec{v}_j \in \mathbb{R}^d$.
+
+Độ tương đồng ngữ nghĩa giữa điều khoản hợp đồng $C_i$ và điều khoản quy chuẩn $B_j$ được đo lường thông qua độ đo Cosine Similarity trong không gian véc-tơ đa chiều:
+\begin{equation}
+  \text{CosineSim}(\vec{u}_i, \vec{v}_j) = \frac{\vec{u}_i \cdot \vec{v}_j}{\|\vec{u}_i\|_2 \|\vec{v}_j\|_2} = \frac{\sum_{k=1}^d u_{ik} v_{jk}}{\sqrt{\sum_{k=1}^d u_{ik}^2} \sqrt{\sum_{k=1}^d v_{jk}^2}}
+\end{equation}
+
+Với mỗi điều khoản chuẩn tắc bắt buộc $B_j$, hệ thống tìm kiếm mức độ tương đồng lớn nhất trong toàn bộ các điều khoản hiện diện của bản hợp đồng:
+\begin{equation}
+  S_{\max}(B_j) = \max_{C_i \in \mathcal{C}} \text{CosineSim}\left(\vec{v}_{B_j}, \vec{u}_{C_i}\right)
+\end{equation}
+
+Điều kiện toán học để kết luận một điều khoản quy chuẩn $B_j$ \textbf{bị lược bỏ trái pháp luật} được xác định bởi hàm chỉ thị:
+\begin{equation}
+  \mathbb{I}_{\text{Omission}}(B_j) = \begin{cases}
+    1 \quad (\text{Bị lược bỏ -- Cảnh báo thiếu sót}), & \text{khi } S_{\max}(B_j) < \tau_{\text{omission}} \\
+    0 \quad (\text{Hợp đồng có đề cập đầy đủ}), & \text{khi } S_{\max}(B_j) \ge \tau_{\text{omission}}
+  \end{cases}
+\end{equation}
+trong đó ngưỡng quyết định tối ưu được thiết lập tại $\tau_{\text{omission}} = 0.35$ dựa trên kết quả tối ưu hóa thực nghiệm trên tập dữ liệu chuẩn.
+
+\begin{table}[H]
+  \centering
+  \caption{So sánh đặc tính kỹ thuật giữa xử lý văn bản số hóa và xử lý ảnh tài liệu quét}
+  \label{tab:docai_comparison}
+  \begin{tabularx}{\textwidth}{@{}l p{4.0cm} X X@{}}
+    \toprule
+    \textbf{Đặc tính kỹ thuật} & \textbf{Văn bản số (Digital Text/PDF)} & \textbf{Ảnh tài liệu quét (Scanned PDF/Image)} & \textbf{Giải pháp của NLP333} \\
+    \midrule
+    \textbf{Phương thức trích xuất} & Trích xuất trực tiếp mã ký tự từ Text Layer bằng PyMuPDF. & Nhận dạng quang học qua mô hình thị giác Vision OCR. & Tự động định tuyến qua kiểm định Magic Bytes. \\
+    \addlinespace
+    \textbf{Tốc độ xử lý} & Rất nhanh ($< 0.15$ giây mỗi trang). & Trung bình ($1.2 - 2.5$ giây mỗi trang ảnh). & Bỏ qua OCR nếu phát hiện Digital Text hợp lệ. \\
+    \addlinespace
+    \textbf{Nhiễu tín hiệu} & Không có nhiễu hình học hay độ sáng. & Bị nhiễu hạt, xoay nghiêng, bóng mờ, mất nét dấu tiếng Việt. & Chuỗi tiền xử lý OpenCV: Deskewing và nhị phân hóa thích nghi Otsu. \\
+    \addlinespace
+    \textbf{Sai số ký tự (CER)} & Xấp xỉ $0.0\%$. & Biến động từ $3.5\% - 12.0\%$ nếu không xử lý. & Kéo giảm CER xuống dưới $1.2\%$ nhờ tiền xử lý ảnh thích nghi. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Truy xuất tăng cường hỗn hợp và suy luận ngữ nghĩa pháp lý}
+
+\subsection{Cơ chế tính điểm tìm kiếm từ khóa xác suất Okapi BM25}
+
+Khi phân tích văn bản pháp lý, các từ khóa mang tính định danh quy phạm như số hiệu điều luật (ví dụ: ``Điều 132'', ``Khoản 2''), mức phạt tiền hành chính, hoặc tên danh từ pháp lý đặc thù giữ vai trò quyết định. Kỹ thuật tìm kiếm từ khóa xác suất Okapi BM25 (Best Matching 25) là phương pháp truy xuất thưa (Sparse Retrieval) hiệu quả nhất để định vị chính xác các căn cứ này.
+
+Với câu truy vấn $Q$ biểu diễn nội dung điều khoản hợp đồng cần thẩm định và một tài liệu quy phạm pháp luật $D$ trong cơ sở tri thức $\mathcal{D}$, điểm số phù hợp Okapi BM25 được tính theo công thức xác suất:
+\begin{equation}
+  \text{Score}_{\text{BM25}}(D, Q) = \sum_{t \in Q} \text{IDF}(t) \cdot \frac{f(t, D) \cdot (k_1 + 1)}{f(t, D) + k_1 \cdot \left( 1 - b + b \cdot \frac{|D|}{\text{avgdl}} \right)}
+\end{equation}
+trong đó:
+\begin{itemize}
+  \item $f(t, D)$ là tần suất xuất hiện của thuật ngữ $t$ trong văn bản luật $D$.
+  \item $|D|$ là tổng số lượng từ của văn bản luật $D$, và $\text{avgdl}$ là độ dài từ trung bình của toàn bộ các quy phạm pháp luật trong cơ sở tri thức.
+  \item $k_1$ là hệ số kiểm soát giới hạn bão hòa tần suất thuật ngữ ($k_1 = 1.5$).
+  \item $b$ là tham số chuẩn hóa độ dài văn bản ($b = 0.75$).
+  \item $\text{IDF}(t)$ là trọng số nghịch đảo tần suất văn bản (Inverse Document Frequency), được làm mịn theo chuẩn Robertson-Spärck Jones:
+  \begin{equation}
+    \text{IDF}(t) = \ln \left( \frac{|\mathcal{D}| - n(t) + 0.5}{n(t) + 0.5} + 1 \right)
+  \end{equation}
+  với $|\mathcal{D}|$ là tổng số quy phạm trong cơ sở tri thức và $n(t)$ là số lượng quy phạm chứa thuật ngữ $t$.
+\end{itemize}
+
+\subsection{Tìm kiếm ngữ nghĩa trong không gian dày đặc (Dense Semantic Retrieval)}
+
+Ngược lại với tìm kiếm từ khóa chính xác, người soạn thảo hợp đồng phi chuyên nghiệp thường sử dụng ngôn từ tự do, dân dã hoặc các cụm từ tương đương ngữ nghĩa nhưng không trùng khớp từ vựng với văn bản luật (ví dụ: hợp đồng viết ``thu hồi nhà ngay lập tức'' nhưng văn bản luật quy định ``đơn phương chấm dứt thực hiện hợp đồng thuê nhà''). Phương pháp truy xuất ngữ nghĩa dày đặc (Dense Semantic Retrieval) giải quyết triệt để rào cản này bằng cách ánh xạ câu hỏi truy vấn $Q$ và từng tài liệu luật $D$ thành các véc-tơ đặc trưng đa chiều $\mathbf{e}_Q, \mathbf{e}_D \in \mathbb{R}^d$ thông qua mô hình nhúng nơ-ron:
+\begin{equation}
+  \mathbf{e}_Q = \text{Encoder}(Q), \quad \mathbf{e}_D = \text{Encoder}(D)
+\end{equation}
+
+Điểm tương đồng ngữ nghĩa đặc được đo lường bằng hàm tương đồng véc-tơ chuẩn hóa:
+\begin{equation}
+  \text{Score}_{\text{Dense}}(D, Q) = \frac{\mathbf{e}_Q \cdot \mathbf{e}_D}{\|\mathbf{e}_Q\|_2 \|\mathbf{e}_D\|_2}
+\end{equation}
+Luồng truy xuất này đảm bảo hệ thống không bao giờ bị bỏ sót các căn cứ pháp luật điều chỉnh quan trọng chỉ vì sự khác biệt về mặt câu chữ biểu đạt bề mặt.
+
+\subsection{Thuật toán hợp nhất thứ hạng tương hỗ và bộ tái xếp hạng Reranker}
+
+Do thang đo điểm số của Okapi BM25 (miền giá trị $[0, +\infty)$) và Dense Retrieval (miền giá trị $[-1, 1]$) có phân phối xác suất hoàn toàn khác biệt, việc cộng gộp điểm số trực tiếp sẽ gây sai lệch nghiêm trọng. Hệ thống NLP333 áp dụng giải thuật \textbf{Hợp nhất thứ hạng tương hỗ (Reciprocal Rank Fusion -- RRF)} -- một kỹ thuật phi tham số có độ ổn định lý thuyết cao.
+
+Gọi $\mathcal{M} = \{\text{BM25}, \text{Dense}\}$ là tập hợp các bộ truy xuất thành phần, và $r_m(d) \in \{1, 2, \dots, K\}$ là vị trí thứ tự của tài liệu luật $d$ trong danh sách sắp xếp của phương pháp $m$. Điểm số tổng hợp RRF của tài liệu $d$ được tính toán theo công thức:
+\begin{equation}
+  \text{Score}_{\text{RRF}}(d \in \mathcal{D}) = \sum_{m \in \mathcal{M}} \frac{1}{k_{\text{rrf}} + r_m(d)}
+\end{equation}
+với hằng số làm mịn được thiết lập tại $k_{\text{rrf}} = 60$ nhằm giảm thiểu sự phụ thuộc quá mức vào các tài liệu xếp hạng đầu bảng của một phương pháp đơn lẻ.
+
+Top $K_{\text{RRF}} = 10$ tài liệu luật có điểm RRF cao nhất tiếp tục được chuyển đến bộ Tái xếp hạng (Cross-Encoder Reranker). Khác với các bộ mã hóa nhúng độc lập (Bi-Encoder), Cross-Encoder tiếp nhận đầu vào là chuỗi ghép nối trực tiếp giữa điều khoản hợp đồng và văn bản quy phạm:
+\begin{equation}
+  \mathbf{x}_{\text{pair}} = \text{\texttt{[CLS]}} \circ Q \circ \text{\texttt{[SEP]}} \circ D \circ \text{\texttt{[SEP]}}
+\end{equation}
+Mô hình tính toán tương tác chéo giữa từng cặp từ thông qua toàn bộ các lớp Transformer sâu, tạo ra điểm số phù hợp xác thực cuối cùng:
+\begin{equation}
+  s_{\text{rerank}}(D, Q) = \sigma \left( \mathbf{W}_{\text{rerank}} \cdot \text{Transformer}(\mathbf{x}_{\text{pair}})_{\text{[CLS]}} + b \right)
+\end{equation}
+Top 3 điều luật có điểm $s_{\text{rerank}}$ cao nhất được chọn lọc để đưa vào ngữ cảnh của các tác tử suy luận rủi ro.
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.92\textwidth}{
+    \centering
+    \vspace{0.3cm}
+    \textbf{SƠ ĐỒ ĐƯỜNG ỐNG TRUY XUẤT TĂNG CƯỜNG LAI (HYBRID LEGAL RAG)}\\[0.3cm]
+    \begin{tikzpicture}[>=Stealth, line width=0.6pt]
+      % Style definitions
+      \tikzstyle{box_base} = [rectangle, draw=black!70, rounded corners=3pt, align=center, inner sep=4pt]
+      \tikzstyle{box_input} = [box_base, fill=blue!10, draw=blue!70, text width=2.4cm, font=\scriptsize]
+      \tikzstyle{box_sparse} = [box_base, fill=orange!15, draw=orange!80!black, text width=3.3cm, font=\scriptsize]
+      \tikzstyle{box_dense} = [box_base, fill=teal!15, draw=teal!80!black, text width=3.3cm, font=\scriptsize]
+      \tikzstyle{box_rrf} = [box_base, fill=purple!15, draw=purple!80!black, text width=3.4cm, font=\scriptsize]
+      \tikzstyle{box_rerank} = [box_base, fill=cyan!15, draw=cyan!80!black, text width=3.4cm, font=\scriptsize]
+      \tikzstyle{box_agent} = [box_base, fill=green!15, draw=green!60!black, text width=5.2cm, font=\scriptsize]
+
+      % Nodes placement
+      % Row 1: Pipeline retrieval
+      \node[box_input] (clause) at (0, 1.8) {\textbf{Nội dung Điều khoản}\\[1pt]Truy vấn đầu vào $Q$};
+      
+      \node[box_sparse] (bm25) at (4.2, 2.7) {\textbf{Luồng Thưa (Sparse)}\\[1pt]Okapi BM25 Index\\Khớp từ khóa \& số hiệu luật};
+      \node[box_dense] (dense) at (4.2, 0.9) {\textbf{Luồng Đặc (Dense)}\\[1pt]Semantic Vector Index\\Bắt ngữ nghĩa tương đương};
+      
+      \node[box_rrf] (rrf) at (8.7, 1.8) {\textbf{Hợp nhất Thứ hạng RRF}\\[2pt]$\text{Score}(d) = \sum \frac{1}{60 + r_m(d)}$\\[2pt]Hợp nhất danh sách ứng viên};
+      
+      % Row 2: Reranking & Multi-Agent
+      \node[box_rerank] (rerank) at (8.7, -0.9) {\textbf{Cross-Encoder Reranker}\\[1pt]Tương tác chéo $Q \leftrightarrow D$\\Chọn Top 3 Căn cứ tối ưu};
+      
+      \node[box_agent] (agents) at (3.1, -0.9) {\textbf{Tầng Đa Tác tử (Multi-Agent System)}\\[1pt]Nạp căn cứ luật vào Prompt tư duy\\Tác tử Phân tích rủi ro \& Legal NLI};
+
+      % Connecting arrows
+      \draw[->, thick, color=blue!80!black] (clause.east) -- ++(0.5,0) |- (bm25.west) 
+        node[pos=0.75, above, font=\tiny\bfseries, color=orange!80!black] {Từ khóa chính xác};
+      \draw[->, thick, color=blue!80!black] (clause.east) -- ++(0.5,0) |- (dense.west)
+        node[pos=0.75, below, font=\tiny\bfseries, color=teal!80!black] {Vector Embedding};
+        
+      \draw[->, thick, color=orange!80!black] (bm25.east) -- ++(0.5,0) |- ([yshift=6pt]rrf.west);
+      \draw[->, thick, color=teal!80!black] (dense.east) -- ++(0.5,0) |- ([yshift=-6pt]rrf.west);
+      
+      \draw[->, thick, color=purple!80!black] (rrf.south) -- (rerank.north)
+        node[midway, right, font=\tiny\bfseries] {Top 10 điều luật};
+        
+      \draw[->, thick, color=cyan!80!black] (rerank.west) -- (agents.east)
+        node[midway, above, font=\tiny\bfseries] {Top 3 căn cứ luật định};
+    \end{tikzpicture}
+    \vspace{0.3cm}
+  }}
+  \caption{Kiến trúc phối hợp giữa BM25, Dense Retrieval, RRF và Cross-Encoder Reranker}
+  \label{fig:hybrid_rag_pipeline}
+\end{figure}
+
+\subsection{Mô hình hóa toán học bài toán Legal NLI theo 3 nhãn phân loại}
+
+Trên nền tảng các căn cứ luật thực định đã được truy xuất chính xác từ tầng Hybrid RAG, bài toán phân tích rủi ro hợp đồng được quy về bài toán Suy luận Ngôn ngữ Tự nhiên trong miền pháp lý (Legal Natural Language Inference -- Legal NLI). Mô hình tiếp nhận cặp thông tin đầu vào gồm Tiền đề Luật pháp ($P_{\text{Statute}}$) và Giả thuyết Điều khoản ($H_{\text{Clause}}$), thực hiện ánh xạ phi tuyến vào không gian 3 nhãn phân loại:
+\begin{equation}
+  \mathcal{F}_{\text{LegalNLI}}: (P_{\text{Statute}}, H_{\text{Clause}}) \longrightarrow \mathcal{Y} \in \{\text{Entailment}, \text{Contradiction}, \text{Neutral}\}
+\end{equation}
+
+Bản chất pháp lý và cơ sở toán học của ba trạng thái phân loại này được xác lập chặt chẽ:
+\begin{enumerate}[label=\alph*)]
+  \item \textbf{Trạng thái Entailment (Kéo theo / Hợp pháp):}
+  \begin{equation}
+    P_{\text{Statute}} \models H_{\text{Clause}}
+  \end{equation}
+  Nội dung thỏa thuận trong hợp đồng hoàn toàn tương thích, thừa nhận hoặc chi tiết hóa các quyền và nghĩa vụ được quy định trong luật mà không vi phạm bất kỳ điều cấm nào. Hệ thống phân loại điều khoản này ở mức độ \textbf{An toàn (Safe)}.
+  
+  \item \textbf{Trạng thái Contradiction (Mâu thuẫn / Vô hiệu hóa):}
+  \begin{equation}
+    P_{\text{Statute}} \wedge H_{\text{Clause}} \models \bot
+  \end{equation}
+  Nội dung điều khoản hợp đồng đối kháng trực tiếp, phủ định hoặc vượt quá các giới hạn cưỡng chế của pháp luật thực định. Theo quy định tại Điều 123 Bộ luật Dân sự năm 2015, giao dịch dân sự có nội dung vi phạm điều cấm của luật hoặc trái đạo đức xã hội thì đương nhiên \textbf{Vô hiệu toàn phần hoặc từng phần}. Hệ thống gắn nhãn cảnh báo \textbf{Rủi ro Nghiêm trọng (Red / Severe Risk)}.
+  
+  \item \textbf{Trạng thái Neutral (Trung lập / Bất cân xứng rủi ro):}
+  \begin{equation}
+    (P_{\text{Statute}} \not\models H_{\text{Clause}}) \wedge (P_{\text{Statute}} \wedge H_{\text{Clause}} \not\models \bot)
+  \end{equation}
+  Văn bản pháp luật không có quy định cấm trực tiếp hành vi được thỏa thuận (không rơi vào Contradiction), nhưng điều khoản chứa đựng sự thiên lệch quyền lực đơn phương, điều kiện bồi thường bất hợp lý, hoặc điều kiện chấm dứt bất bình đẳng vi phạm nguyên tắc thiện chí theo Khoản 3 Điều 3 Bộ luật Dân sự 2015. Hệ thống kích hoạt nhãn \textbf{Rủi ro Cần đàm phán (Yellow / High Risk)}.
+\end{enumerate}
+
+\section{Kiến trúc đa tác tử, tự phản biện và tương tác người - máy}
+
+\subsection{Phân rã bài toán và mô hình hóa hệ thống đa tác tử}
+
+Việc sử dụng một mô hình ngôn ngữ lớn duy nhất để thực hiện toàn bộ quy trình từ đọc hiểu, phân tích rủi ro, kiểm chứng pháp lý đến soạn thảo sửa đổi thường dẫn đến tình trạng quá tải nhận thức của mô hình, làm suy giảm chất lượng suy luận chuyên sâu. Hệ thống NLP333 đề xuất giải pháp phân rã quy trình thành một Hệ thống Đa tác tử thông minh (Multi-Agent System). Mỗi tác tử $\mathcal{A}_i$ là một thực thể độc lập được chuyên môn hóa cao, định nghĩa toán học bởi bộ tứ thông số:
+\begin{equation}
+  \mathcal{A}_i = \langle \mathcal{R}_i, \mathcal{I}_i, \mathcal{O}_i, \mathcal{S}_i \rangle
+\end{equation}
+trong đó $\mathcal{R}_i$ là vai trò nghiệp vụ (Role); $\mathcal{I}_i$ là miền dữ liệu đầu vào (Input Domain); $\mathcal{O}_i$ là miền cấu trúc đầu ra (Output Domain); và $\mathcal{S}_i$ là hệ chỉ thị tư duy định hướng (System Prompt Persona).
+
+Hệ thống bao gồm 4 tác tử cốt lõi phối hợp tuần tự:
+\begin{itemize}
+  \item \textbf{Tác tử Trích xuất Thực thể (\texttt{ContractExtractorAgent}):} Chuyên trách bóc tách các trường thông tin pháp lý căn bản (thông tin chủ thể, giá tiền thuê, số tiền đặt cọc, kỳ hạn bàn giao, hiện trạng nội thất) sang định dạng cấu trúc chuẩn.
+  \item \textbf{Tác tử Phân tích Rủi ro (\texttt{RiskAnalyzerAgent}):} Tiếp nhận điều khoản hợp đồng cùng Top 3 căn cứ luật từ Hybrid RAG, tiến hành suy luận Legal NLI và gán nhãn rủi ro sơ bộ.
+  \item \textbf{Tác tử Phản biện Tự nhận thức (\texttt{ReflectionCritic}):} Đóng vai trò kiểm sát viên đối tụng độc lập, kiểm tra chéo tính xác thực nguyên văn của mọi chứng cứ buộc tội trước khi ban hành kết luận.
+  \item \textbf{Tác tử Đề xuất Sửa đổi (\texttt{RevisionProposalAgent}):} Biên soạn lại các điều khoản bị cảnh báo thành các phiên bản điều khoản hợp pháp, bảo vệ quyền lợi chính đáng của bên yếu thế.
+\end{itemize}
+
+\subsection{Ràng buộc đầu ra có cấu trúc nghiêm ngặt bằng Lược đồ Schema}
+
+Một trong những nguyên nhân khiến việc tích hợp LLM vào các phần mềm tự động hóa bị đổ vỡ là tính bất định (Non-deterministic) của dữ liệu đầu ra: mô hình có thể chèn thêm lời bình phẩm, thiếu ngoặc nhọn hoặc sai kiểu dữ liệu trường JSON. Để giải quyết triệt để rủi ro này, NLP333 triển khai cơ chế ràng buộc kiểu dữ liệu tĩnh thông qua thư viện \texttt{Pydantic}.
+
+Mọi tác tử đều bắt buộc phải trả về dữ liệu tuân thủ nghiêm ngặt các lược đồ định nghĩa trước. Hàm tiền kiểm cú pháp $\mathcal{V}_{\text{schema}}(J, \mathcal{M})$ kiểm tra tính hợp lệ của chuỗi JSON $J$ so với mô hình Pydantic $\mathcal{M}$:
+\begin{equation}
+  \mathcal{V}_{\text{schema}}(J, \mathcal{M}) = \begin{cases}
+    \mathbf{m} \in \mathcal{M}, & \text{khi } J \text{ ánh xạ thành công trọn vẹn mọi trường và đúng kiểu dữ liệu} \\
+    \bot \quad (\text{Lỗi cấu trúc}), & \text{khi thiếu trường bắt buộc hoặc sai lệch kiểu dữ liệu}
+  \end{cases}
+\end{equation}
+Khi $\mathcal{V}_{\text{schema}} = \bot$, hệ thống tự động bắt giữ ngoại lệ và gửi lại thông báo lỗi chi tiết để tác tử tự sửa đổi (Self-healing), triệt tiêu hoàn toàn sự cố dừng chương trình do lỗi phân tích cú pháp.
+
+\subsection{Cơ chế đối chiếu ngược nguyên văn triệt tiêu cảnh báo ảo}
+
+Hiện tượng báo động giả (False Positive Rate -- FPR) xảy ra khi tác tử phân tích rủi ro tự ý bịa đặt một đoạn trích dẫn vi phạm mà điều khoản gốc không hề có. Để dập tắt hiện tượng này, tác tử \texttt{ReflectionCritic} áp dụng thuật toán \textbf{Đối chiếu ngược nguyên văn (Verbatim Backward Check)}.
+
+Gọi $Q_{\text{quote}}$ là chuỗi văn bản trích dẫn được đưa ra làm bằng chứng vi phạm và $C_{\text{raw}}$ là toàn bộ nội dung nguyên văn của điều khoản hợp đồng đang xem xét. Điểm xác thực bằng chứng $S_{\text{verbatim}}$ được tính toán theo quy trình hai bước:
+\begin{equation}
+  S_{\text{verbatim}}(Q_{\text{quote}}, C_{\text{raw}}) = \begin{cases}
+    1.0, & \text{khi } Q_{\text{quote}} \subseteq C_{\text{raw}} \quad (\text{Khớp xâu con chính xác}) \\[6pt]
+    \max\limits_{\substack{W \subseteq C_{\text{raw}} \\ |W| \approx |Q|}} \left( 1 - \frac{\text{Levenshtein}(Q_{\text{quote}}, W)}{\max(|Q_{\text{quote}}|, |W|)} \right), & \text{khi có sự sai lệch nhỏ do ký tự trắng/dấu câu}
+  \end{cases}
+\end{equation}
+
+Quy tắc quyết định của tác tử phản biện tự nhận thức được thiết lập:
+\begin{equation}
+  \text{Quyết định}(S_{\text{verbatim}}) = \begin{cases}
+    \textbf{Phê duyệt kết luận}, & \text{khi } S_{\text{verbatim}} \ge \theta_{\text{verbatim}} \quad (\theta_{\text{verbatim}} = 0.85) \\
+    \textbf{Bác bỏ / Hạ cấp cảnh báo}, & \text{khi } S_{\text{verbatim}} < 0.85 \quad (\text{Trích dẫn ảo giác})
+  \end{cases}
+\end{equation}
+Nhờ cơ chế đối chiếu toán học nghiêm ngặt này, các chứng cứ ảo giác bị loại bỏ lập tức tại vòng kiểm định nội bộ, kéo giảm tỷ lệ FPR từ 14.3\% xuống chỉ còn 1.2\%.
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.92\textwidth}{
+    \centering
+    \vspace{0.3cm}
+    \textbf{SƠ ĐỒ VÒNG LẶP PHẢN BIỆN TỰ NHẬN THỨC VÀ ĐỐI CHIẾU NGUYÊN VĂN}\\[0.2cm]
+    \small
+    \begin{tikzpicture}[node distance=1.3cm, auto, >=Stealth]
+      \node [rectangle, draw, rounded corners, fill=blue!10, text width=4.2cm, align=center] (raw) {\textbf{Hợp đồng Gốc $C_{\text{raw}}$}\\Văn bản nguyên vẹn};
+      \node [rectangle, draw, fill=yellow!20, text width=4.5cm, align=center, right=1.5cm of raw] (analyzer) {\textbf{Tác tử Phân tích}\\Đề xuất rủi ro \& trích dẫn $Q_{\text{quote}}$};
+      
+      \node [rectangle, draw, fill=orange!20, text width=5.0cm, align=center, below=1.0cm of analyzer] (critic) {\textbf{Tác tử Phản biện (Reflection)}\\Tính $S_{\text{verbatim}}(Q_{\text{quote}}, C_{\text{raw}})$};
+      
+      \node [diamond, draw, fill=yellow!30, text width=3.0cm, align=center, below=1.0cm of critic] (decision) {$S_{\text{verbatim}} \ge 0.85$?};
+      
+      \node [rectangle, draw, fill=green!20, text width=4.2cm, align=center, left=1.5cm of decision] (pass) {\textbf{Phê duyệt Rủi ro}\\Chuyển sang Đề xuất Sửa đổi};
+      \node [rectangle, draw, fill=red!20, text width=4.2cm, align=center, below=1.0cm of decision] (reject) {\textbf{Bác bỏ Chứng cứ Ảo}\\Hạ cấp rủi ro (Giảm FPR)};
+      
+      \draw [->, thick] (raw) -- (analyzer);
+      \draw [->, thick] (raw) |- (critic);
+      \draw [->, thick] (analyzer) -- node[right, font=\scriptsize] {Dự thảo cảnh báo} (critic);
+      \draw [->, thick] (critic) -- (decision);
+      \draw [->, thick] (decision) -- node[above, font=\scriptsize] {Đúng thực tế} (pass);
+      \draw [->, thick] (decision) -- node[right, font=\scriptsize] {Ảo giác} (reject);
+    \end{tikzpicture}
+    \vspace{0.3cm}
+  }}
+  \caption{Quy trình phản biện tự nhận thức dập tắt ảo giác trích dẫn và bảo vệ tính trung thực của báo cáo}
+  \label{fig:reflection_critic_mechanism}
+\end{figure}
+
+\subsection{Quy trình kiểm duyệt và đồng kiến tạo tài liệu Human-in-the-Loop}
+
+Trong lĩnh vực pháp lý, các quyết định tự động của máy móc không thể thay thế hoàn toàn quyền định đoạt ý chí của con người. Do đó, hệ thống NLP333 thiết lập nguyên lý Người trong vòng lặp (Human-in-the-Loop -- HITL) làm ranh giới an toàn tối cao.
+
+Thay vì tự động áp đặt sửa đổi vào văn bản, mô hình hoạt động như một trợ lý pháp lý thông minh cung cấp bảng kiến nghị chi tiết. Người dùng đóng vai trò là chuyên viên kiểm duyệt tối cao thông qua bộ điều khiển \texttt{HITLController}:
+\begin{equation}
+  \mathcal{H}_{\text{decision}}: \text{Proposal}_i \longrightarrow \{\text{Chấp nhận (Accept)}, \text{Chỉnh sửa (Modify)}, \text{Từ chối (Reject)}\}
+\end{equation}
+
+Sau khi người dùng hoàn tất quá trình phê duyệt tương tác, module \texttt{DocumentAssembler} tiến hành tự động lắp ráp và kết xuất ra hai định dạng tài liệu chuẩn:
+\begin{itemize}
+  \item \textbf{Tài liệu Đánh dấu Sửa đổi (Redline Mode):} Thể hiện trực quan các câu từ bị loại bỏ bằng nét gạch ngang màu đỏ (\texttt{\textcolor{red}{\sout{nội dung vi phạm}}}) và các câu từ đề xuất sửa đổi mới bằng chữ in đậm màu xanh lục (\texttt{\textcolor{green!60!black}{\textbf{nội dung điều chỉnh theo luật}}}). Bản tài liệu này đóng vai trò là căn cứ trực quan phục vụ quá trình thương lượng hợp đồng giữa các bên.
+  \item \textbf{Tài liệu Hợp đồng Sạch (Final Clean Document):} Toàn bộ các điều khoản vi phạm đã được thay thế trọn vẹn bằng các điều khoản hợp pháp được chuẩn hóa định dạng, sẵn sàng để các bên ký kết chính thức.
+\end{itemize}
+
+% =====================================================================
+%  CHƯƠNG 2: MÔ HÌNH VÀ PHƯƠNG PHÁP XÂY DỰNG HỆ THỐNG
+% =====================================================================
+\chapter{MÔ HÌNH VÀ PHƯƠNG PHÁP XÂY DỰNG HỆ THỐNG}
+
+\section{Phân tích và mô tả bài toán}
+
+\subsection{Phát biểu bài toán rà soát điều khoản, phát hiện thiếu sót và đề xuất sửa đổi hợp đồng tiếng Việt}
+
+Trong bối cảnh nền kinh tế thị trường phát triển nhanh và số lượng giao dịch dân sự, thương mại, lao động tăng trưởng theo cấp số nhân, việc thẩm định hợp đồng pháp lý đóng vai trò là chốt chặn quan trọng nhằm triệt tiêu các tranh chấp rủi ro tiềm ẩn. Hợp đồng pháp lý không chỉ là bản cam kết ý chí giữa các chủ thể mà còn là một cấu trúc ràng buộc chịu sự điều chỉnh của hệ thống văn bản quy phạm pháp luật nghiêm ngặt. Bài toán rà soát hợp đồng tự động trong đề tài này được định nghĩa là một quy trình kỹ thuật toàn diện gồm ba pha nối tiếp nhau:
+\begin{enumerate}[label=\alph*)]
+  \item \textbf{Pha 1 -- Phát hiện vi phạm và phân loại rủi ro điều khoản hiện hữu:} Tiếp nhận văn bản hợp đồng dưới các định dạng đa phương thức, phân tách thành các đơn vị điều khoản độc lập, đối chiếu từng điều khoản với cơ sở tri thức pháp luật hiện hành nhằm xác định các dấu hiệu xung đột trực tiếp với điều cấm của luật (Contradiction) hoặc chứa đựng sự bất cân xứng nghĩa vụ (Neutral).
+  \item \textbf{Pha 2 -- Phát hiện các điều khoản bắt buộc bị lược bỏ (Omission Detection):} So sánh đối chiếu toàn diện bản hợp đồng thực tế với bộ khung hợp đồng chuẩn tắc do cơ quan Nhà nước có thẩm quyền ban hành, phát hiện các nghĩa vụ cốt lõi bị cố ý hoặc vô ý bỏ sót nhằm bảo vệ quyền lợi chính đáng của bên yếu thế.
+  \item \textbf{Pha 3 -- Đề xuất sửa đổi và kiến tạo kịch bản thương lượng:} Tự động soạn thảo lại các điều khoản có tì vết thành phiên bản chuẩn tắc, đồng thời xây dựng hệ thống luận cứ thuyết phục theo các góc nhìn đàm phán khác nhau (bên có lợi thế, bên yếu thế và chuyên gia trung lập).
+\end{enumerate}
+
+Về mặt toán học, bài toán rà soát hợp đồng là một ánh xạ phức hợp $\Psi$ từ không gian văn bản tài liệu đa phương thức $\mathcal{D}_{\text{raw}}$ sang một báo cáo thẩm định cấu trúc đa chiều $\mathcal{R}_{\text{report}}$:
+\begin{equation}
+  \Psi: \mathcal{D}_{\text{raw}} \longrightarrow \mathcal{R}_{\text{report}} = \langle \mathcal{E}, \mathcal{K}_{\text{risk}}, \mathcal{O}_{\text{omission}}, \mathcal{P}_{\text{revision}} \rangle
+\end{equation}
+trong đó $\mathcal{E}$ là tập các thực thể pháp lý trích xuất được; $\mathcal{K}_{\text{risk}}$ là danh mục các điều khoản vi phạm được xác thực; $\mathcal{O}_{\text{omission}}$ là danh sách các nghĩa vụ chuẩn bị thiếu sót; và $\mathcal{P}_{\text{revision}}$ là bộ đề xuất sửa đổi kèm kịch bản đàm phán tương ứng.
+
+\subsection{Phạm vi điều chỉnh pháp lý của hợp đồng thuê nhà và hợp đồng lao động}
+
+Hệ thống NLP333 giới hạn phạm vi nghiên cứu chuyên sâu vào hai loại hình văn bản có tần suất giao kết lớn nhất và phát sinh nhiều xung đột xã hội gay gắt nhất tại Việt Nam hiện nay:
+\begin{itemize}
+  \item \textbf{Hợp đồng thuê nhà ở dân sự:} Chịu sự điều chỉnh đồng thời của Bộ luật Dân sự năm 2015 (các quy định chung về giao dịch dân sự, hợp đồng thuê tài sản từ Điều 472 đến Điều 482), Luật Nhà ở năm 2023 (quy định chi tiết về phát triển, quản lý, sử dụng nhà ở, đặc biệt là các Điều 131, 132, 133 quy định quyền đơn phương chấm dứt hợp đồng và thời hạn báo trước tối thiểu 30 ngày) và khung hợp đồng mẫu quy chuẩn theo Nghị định số 02/2022/NĐ-CP của Chính phủ. Các tranh chấp điển hình cần giải quyết bao gồm: bên cho thuê tự ý tăng giá bất hợp lý, tùy tiện vào nhà mà không có sự đồng ý của bên thuê, áp đặt trách nhiệm duy tu kết cấu hao mòn tự nhiên lên người thuê, và chiếm dụng trái phép tiền đặt cọc.
+  \item \textbf{Hợp đồng lao động và hợp đồng thử việc:} Chịu sự điều chỉnh nghiêm ngặt của Bộ luật Lao động năm 2019 và Nghị định số 12/2022/NĐ-CP quy định xử phạt vi phạm hành chính trong lĩnh vực lao động. Trọng tâm thẩm định tập trung vào các hành vi bị nghiêm cấm theo Điều 17 (giữ bản chính giấy tờ tùy thân, văn bằng chứng chỉ, yêu cầu người lao động đặt tiền hoặc tài sản bảo đảm), quy định về thời gian thử việc theo Điều 25 (tối đa 60 ngày đối với công việc chuyên môn kỹ thuật cao đẳng trở lên, 30 ngày đối với trung cấp, sơ cấp và 06 ngày làm việc đối với công việc khác), các căn cứ đơn phương chấm dứt hợp đồng hợp pháp (Điều 35, 36), cùng các thỏa thuận hạn chế cạnh tranh và bảo mật thông tin (NDA) trái pháp luật.
+\end{itemize}
+
+\subsection{Phân tích yêu cầu chức năng (Functional Requirements)}
+
+Nhằm bảo đảm tính ứng dụng thực tiễn và khả năng hỗ trợ đắc lực cho người dùng, hệ thống NLP333 được thiết kế đáp ứng đầy đủ các nhóm yêu cầu chức năng cốt lõi được mô tả tại Bảng~\ref{tab:functional_requirements}.
+
+\begin{table}[H]
+  \centering
+  \caption{Đặc tả các yêu cầu chức năng (FR) của hệ thống NLP333}
+  \label{tab:functional_requirements}
+  \begin{tabularx}{\textwidth}{@{}l p{4.2cm} X@{}}
+    \toprule
+    \textbf{Mã YC} & \textbf{Tên chức năng} & \textbf{Mô tả chi tiết yêu cầu kỹ thuật} \\
+    \midrule
+    \textbf{FR-01} & Tiếp nhận tài liệu đa định dạng & Hệ thống tự động kiểm tra chữ ký nhị phân (Magic Bytes), tiếp nhận các tệp tin DOCX, PDF số hóa, PDF bản quét và hình ảnh (PNG, JPG), kích hoạt quy trình tiền xử lý tương ứng. \\
+    \addlinespace
+    \textbf{FR-02} & Tiền xử lý ảnh và Vision OCR & Cân chỉnh góc nghiêng tự động, nhị phân hóa thích nghi Otsu, phục hồi chính xác văn bản tiếng Việt có dấu và tính toán sai số ký tự CER/WER. \\
+    \addlinespace
+    \textbf{FR-03} & Phân đoạn điều khoản tự động & Nhận diện và tách biệt các Điều, Khoản, Mục theo cấu trúc lập pháp hành chính, lưu giữ trọn vẹn ngữ cảnh và vị trí biên giới dòng. \\
+    \addlinespace
+    \textbf{FR-04} & Phát hiện điều khoản thiếu sót & Ánh xạ điều khoản vào Baseline chuẩn tắc, kích hoạt cảnh báo khi một trong 12 điều khoản quy chuẩn của Nghị định 02/2022/NĐ-CP có điểm Cosine Similarity dưới 0.35. \\
+    \addlinespace
+    \textbf{FR-05} & Truy xuất căn cứ pháp luật lai & Kết hợp Okapi BM25 và Dense Retrieval thông qua thuật toán RRF, trích xuất chính xác Top 3 điều luật thực định làm bằng chứng đối chiếu. \\
+    \addlinespace
+    \textbf{FR-06} & Phân loại rủi ro Legal NLI & Đánh giá quan hệ logic giữa căn cứ luật và điều khoản hợp đồng theo 3 nhãn: Entailment (An toàn), Contradiction (Vô hiệu), Neutral (Rủi ro cao). \\
+    \addlinespace
+    \textbf{FR-07} & Phản biện ngược đối chứng & Tác tử Critic kiểm tra sự hiện hữu nguyên văn của trích dẫn bằng đối sánh xâu con và Fuzzy Matching; hạ nhãn hoặc loại bỏ cảnh báo nếu điểm dưới 0.85. \\
+    \addlinespace
+    \textbf{FR-08} & Đề xuất sửa đổi đa góc nhìn & Tự động soạn thảo điều khoản thay thế hợp pháp kèm kịch bản đàm phán 3 bước theo góc nhìn Bên A, Bên B và Trung lập. \\
+    \addlinespace
+    \textbf{FR-09} & Tương tác HITL và kết xuất file & Cung cấp giao diện cho phép người dùng chấp nhận, chỉnh sửa hoặc từ chối từng đề xuất; tự động lắp ráp và xuất bản tài liệu Redline DOCX và Clean DOCX. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Phân tích yêu cầu phi chức năng (Non-Functional Requirements)}
+
+Bên cạnh các yêu cầu nghiệp vụ, hệ thống bắt buộc phải thỏa mãn các tiêu chuẩn kỹ thuật nghiêm ngặt về chất lượng phần mềm:
+\begin{itemize}
+  \item \textbf{Độ chính xác và độ tin cậy chuyên môn (Accuracy \& Precision):} Hệ thống phải duy trì độ chính xác phát hiện rủi ro (Precision) trên $95\%$, tỷ lệ báo động giả (False Positive Rate -- FPR) phải triệt tiêu xuống dưới $2.0\%$ nhờ cơ chế Reflection Critic nhằm bảo đảm không làm mất thời gian của chuyên gia pháp lý.
+  \item \textbf{Thời gian đáp ứng và hiệu năng tính toán (Performance \& Latency):} Đối với các tài liệu văn bản số hóa (.docx hoặc .pdf text), tổng thời gian phân tích toàn bộ hợp đồng không được vượt quá 3.0 giây trên cấu hình tiêu chuẩn; đối với tài liệu ảnh quét cần xử lý OCR, độ trễ trung bình không vượt quá 2.5 giây mỗi trang.
+  \item \textbf{Tính toàn vẹn và an toàn dữ liệu (Data Integrity):} Quá trình lắp ráp hợp đồng hoàn chỉnh (Document Assembly) tuyệt đối không được làm xáo trộn cấu trúc định dạng nguyên bản của các điều khoản an toàn không có sửa đổi.
+  \item \textbf{Tính chịu lỗi và tự phục hồi (Robustness \& Self-healing):} Khi các mô hình ngôn ngữ sinh dữ liệu JSON bị lỗi cú pháp, tầng kiểm thực Pydantic phải tự động kích hoạt cơ chế bắt lỗi và yêu cầu sinh lại, ngăn chặn tuyệt đối tình trạng sập hệ thống (Crash).
+\end{itemize}
+
+\section{Xây dựng cơ sở tri thức pháp lý và bộ dữ liệu thực nghiệm}
+
+\subsection{Thiết kế lược đồ cấu trúc cơ sở tri thức pháp lý đóng kín}
+
+Để khắc phục hiện tượng ảo giác thông tin và bảo đảm tính suy luận minh bạch, hệ thống NLP333 xây dựng một cơ sở tri thức pháp lý đóng kín gồm 44 quy tắc xử phạt và phân loại rủi ro được số hóa chuyên sâu (tập trung 30 quy tắc hợp đồng thuê nhà và 14 quy tắc hợp đồng lao động). Mỗi quy tắc pháp lý không tồn tại dưới dạng văn bản tự do thông thường mà được mô hình hóa thành một đối tượng dữ liệu cấu trúc chuẩn mực gồm 11 trường thông tin chi tiết, thể hiện tại Bảng~\ref{tab:kb_rule_schema}.
+
+\begin{table}[H]
+  \centering
+  \caption{Lược đồ cấu trúc 11 trường thông tin của một quy tắc pháp lý trong cơ sở tri thức}
+  \label{tab:kb_rule_schema}
+  \begin{tabularx}{\textwidth}{@{}l p{3.2cm} X@{}}
+    \toprule
+    \textbf{Tên trường dữ liệu} & \textbf{Kiểu dữ liệu} & \textbf{Ý nghĩa nghiệp vụ và mục đích sử dụng} \\
+    \midrule
+    \texttt{rule\_id} & Chuỗi (String) & Khóa định danh duy nhất của quy tắc (ví dụ: \texttt{RENT\_01}, \texttt{LABOR\_05}). \\
+    \texttt{domain} & Phân loại (Enum) & Lĩnh vực pháp lý điều chỉnh (\texttt{residential\_lease} hoặc \texttt{employment}). \\
+    \texttt{topic} & Chuỗi (String) & Chủ đề vi phạm (ví dụ: Đặt cọc, Đơn phương chấm dứt, Giữ giấy tờ tùy thân). \\
+    \texttt{article\_reference} & Chuỗi (String) & Số hiệu điều khoản chính xác (ví dụ: ``Điều 132'', ``Khoản 1 Điều 17''). \\
+    \texttt{law\_name} & Chuỗi (String) & Tên chính thức của văn bản luật (Luật Nhà ở 2023, BLDS 2015, BLLĐ 2019). \\
+    \texttt{summary\_violation} & Chuỗi (String) & Mô tả ngắn gọn hành vi bị coi là vi phạm hoặc điều khoản bất đối xứng. \\
+    \texttt{legal\_text\_vi} & Chuỗi (String) & Toàn văn trích dẫn nguyên bản của điều luật trích xuất từ Công báo Chính phủ. \\
+    \texttt{risk\_level} & Phân loại (Enum) & Mức độ nghiêm trọng của rủi ro: \texttt{HIGH} (Màu Đỏ), \texttt{MEDIUM} (Màu Vàng). \\
+    \texttt{standard\_clause} & Chuỗi (String) & Văn bản điều khoản mẫu chuẩn tắc đề xuất thay thế bảo đảm tính hợp pháp. \\
+    \texttt{url\_vbpl} & Đường dẫn (URL) & Liên kết tra cứu trực tiếp tới Cổng thông tin điện tử Pháp điển Việt Nam (\texttt{vbpl.vn}). \\
+    \texttt{penalty\_clause} & Chuỗi (String) & Dẫn chiếu chế tài xử phạt hành chính theo Nghị định 12/2022/NĐ-CP hoặc BLDS. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Phân loại các quy tắc trong lĩnh vực hợp đồng thuê nhà ở}
+
+Trong lĩnh vực thuê nhà ở, cơ sở tri thức bao quát toàn diện các tình huống tranh chấp phát sinh trên thực tế dựa trên Luật Nhà ở năm 2023 và Bộ luật Dân sự năm 2015. Bảng~\ref{tab:rental_rules_summary} tổng hợp một số nhóm quy tắc đại diện được mã hóa trong hệ thống.
+
+\begin{table}[H]
+  \centering\footnotesize
+  \caption{Tổng hợp các nhóm quy tắc pháp lý tiêu biểu trong hợp đồng thuê nhà ở}
+  \label{tab:rental_rules_summary}
+  \begin{tabularx}{\textwidth}{@{} >{\centering\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.8cm} @{}}
+    \toprule
+    \textbf{Mã luật} & \textbf{Chủ đề vi phạm} & \textbf{Căn cứ pháp lý} & \textbf{Hành vi nhận diện vi phạm trong hợp đồng} & \textbf{Mức phạt / Chế tài} \\
+    \midrule
+    \textbf{RENT\_01} & Đặt cọc vượt mức bảo đảm & Điều 328 BLDS 2015 & Thỏa thuận cọc chiếm giữ trên 30\% tổng giá trị hợp đồng mà không có cam kết hoàn trả. & Vô hiệu một phần thỏa thuận cọc. \\
+    \addlinespace
+    \textbf{RENT\_02} & Đơn phương thu hồi nhà tùy tiện & Khoản 2 Điều 132 Luật Nhà ở 2023 & Cho phép chủ nhà chấm dứt hợp đồng ngay lập tức mà không cần báo trước 30 ngày. & Vô hiệu theo Điều 123 BLDS 2015. \\
+    \addlinespace
+    \textbf{RENT\_03} & Ép buộc chi phí bảo trì kết cấu & Khoản 1 Điều 477 BLDS 2015 & Bắt buộc người thuê chịu toàn bộ chi phí sửa chữa mái, tường nứt do hao mòn tự nhiên. & Chuyển giao nghĩa vụ trái luật. \\
+    \addlinespace
+    \textbf{RENT\_04} & Tự ý xâm phạm chỗ ở & Khoản 2 Điều 131 Luật Nhà ở 2023 & Chủ nhà có quyền vào kiểm tra tài sản bất kỳ lúc nào mà không cần báo trước cho người thuê. & Xâm phạm quyền bất khả xâm phạm chỗ ở. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Phân loại các quy tắc trong lĩnh vực hợp đồng lao động và thử việc}
+
+Trong quan hệ tuyển dụng lao động, người lao động thường xuyên chịu sự áp đặt do thiếu hiểu biết các quy định cấm của Bộ luật Lao động 2019. Bảng~\ref{tab:labor_rules_summary} trình bày các quy tắc xử phạt cốt lõi được cấu trúc hóa trong hệ thống NLP333.
+
+\begin{table}[H]
+  \centering\footnotesize
+  \caption{Tổng hợp các nhóm quy tắc pháp lý cốt lõi trong hợp đồng lao động và thử việc}
+  \label{tab:labor_rules_summary}
+  \begin{tabularx}{\textwidth}{@{} >{\centering\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.8cm} @{}}
+    \toprule
+    \textbf{Mã luật} & \textbf{Chủ đề vi phạm} & \textbf{Căn cứ pháp lý} & \textbf{Hành vi nhận diện vi phạm trong hợp đồng} & \textbf{Chế tài xử phạt (NĐ 12/2022)} \\
+    \midrule
+    \textbf{LABOR\_01} & Giữ bản chính văn bằng, CCCD & Khoản 1 Điều 17 BLLĐ 2019 & Doanh nghiệp yêu cầu giữ bản gốc Căn cước công dân hoặc bằng tốt nghiệp của nhân sự. & Phạt tiền từ 20.000.000đ đến 25.000.000đ. \\
+    \addlinespace
+    \textbf{LABOR\_02} & Thử việc quá thời hạn luật định & Điều 25 BLLĐ 2019 & Quy định thử việc 90 ngày cho vị trí nhân viên kinh doanh hoặc kỹ thuật sơ cấp. & Phạt tiền từ 2.000.000đ đến 5.000.000đ; buộc trả lương. \\
+    \addlinespace
+    \textbf{LABOR\_03} & Phạt tiền thay kỷ luật lao động & Điều 127 BLLĐ 2019 & Khấu trừ trực tiếp 500.000đ vào lương mỗi lần đi trễ hoặc vi phạm nội quy nội bộ. & Phạt tiền từ 20.000.000đ đến 40.000.000đ. \\
+    \addlinespace
+    \textbf{LABOR\_04} & Cam kết không làm cho đối thủ & Điều 35 BLLĐ 2015 & Cấm người lao động làm việc cho công ty cùng ngành trong 02 năm sau khi nghỉ việc. & Vô hiệu do vi phạm quyền tự do việc làm. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Thiết kế và phân tầng tập dữ liệu thực nghiệm Golden Dataset 120 mẫu}
+
+Để phục vụ công tác đánh giá thực nghiệm một cách khách quan, khoa học và tiệm cận với môi trường thực tế, đề tài đã tiến hành thu thập, biên tập và chuẩn hóa bộ dữ liệu kiểm thử vàng (Golden Dataset) gồm 124 mẫu hợp đồng độc lập (\texttt{golden\_dataset\_120.json}). Tập dữ liệu được phân chia theo cấu trúc phân tầng độ khó nghiêm ngặt nhằm kiểm thử năng lực của hệ thống ở nhiều tình huống biên khác nhau, thể hiện chi tiết tại Bảng~\ref{tab:dataset_distribution}.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Cấu trúc phân tầng và phân bổ thuộc tính của bộ dữ liệu thực nghiệm Golden Dataset}
+  \label{tab:dataset_distribution}
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{3.2cm} >{\centering\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Phân tầng dữ liệu} & \textbf{Loại mẫu kiểm thử} & \textbf{Số lượng} & \textbf{Mô tả đặc trưng kiểm thử thực nghiệm} \\
+    \midrule
+    \textbf{Tầng 1: Clean (Âm tính chuẩn)} & Hợp đồng thuê nhà \& Lao động chuẩn mực & 10 mẫu & Các hợp đồng được soạn thảo hoàn toàn đúng luật, không chứa bất kỳ bẫy pháp lý nào; dùng để kiểm thử tỷ lệ báo động giả (FPR). \\
+    \addlinespace
+    \textbf{Tầng 2: Single-defect (Bẫy đơn lẻ)} & Vi phạm trực tiếp một điều luật cụ thể & 54 mẫu & Mỗi hợp đồng được cài cắm chính xác 01 điều khoản vi phạm nghiêm trọng (như giữ CCCD, hoặc đơn phương đuổi nhà không báo trước). \\
+    \addlinespace
+    \textbf{Tầng 3: Multi-defect (Bẫy phức hợp)} & Chứa nhiều lỗi vi phạm lồng ghép & 40 mẫu & Hợp đồng chứa từ 2 đến 5 điều khoản vi phạm đồng thời ở nhiều lĩnh vực (giá tiền, đặt cọc, chấm dứt, phạt vi phạm). \\
+    \addlinespace
+    \textbf{Tầng 4: Omission (Bỏ sót nghĩa vụ)} & Cố tình cắt giảm điều khoản bảo vệ & 20 mẫu & Hợp đồng lược bỏ hoàn toàn các nghĩa vụ chuẩn tắc như bảo trì kết cấu, quyền tiếp tục thuê khi đổi chủ sở hữu. \\
+    \midrule
+    \textbf{Tổng cộng} & \textbf{Toàn bộ tập dữ liệu vàng} & \textbf{124 mẫu} & \textbf{Bao gồm 80 mẫu hợp đồng thuê nhà và 44 mẫu hợp đồng lao động/thử việc.} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Bên cạnh đó, để đánh giá tầng tiếp nhận đa phương thức, nhóm xây dựng một tập hợp con gồm 20 mẫu tài liệu dạng ảnh chụp điện thoại thực tế trong điều kiện thiếu sáng, góc nghiêng từ $2^\circ$ đến $8^\circ$, và bản PDF quét độ phân giải thấp (150 DPI) để kiểm thử năng lực phục hồi quang học của module Vision OCR.
+
+\section{Kiến trúc hệ thống xử lý hợp đồng 5 tầng}
+
+\subsection{Sơ đồ kiến trúc tổng thể của hệ thống NLP333}
+
+Hệ thống NLP333 được thiết kế theo mô hình đường ống 5 tầng phân rã chuyên sâu (5-layer Pipeline Architecture). Mỗi tầng đảm nhiệm một phân hệ chức năng độc lập, giao tiếp với nhau thông qua các giao diện lập trình nội bộ và các cấu trúc dữ liệu bị cưỡng chế kiểu nghiêm ngặt. Kiến trúc tổng thể được biểu diễn trực quan trong Hình~\ref{fig:nlp333_overall_architecture}.
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.92\textwidth}{
+    \centering
+    \vspace{0.3cm}
+    \textbf{KIẾN TRÚC TỔNG THỂ 5 TẦNG CỦA HỆ THỐNG XỬ LÝ HỢP ĐỒNG PHÁP LÝ NLP333}\\[0.2cm]
+    \small
+    \begin{tikzpicture}[node distance=1.1cm, auto, >=Stealth]
+      % Layer 1
+      \node [rectangle, draw, rounded corners, fill=blue!15, text width=12.5cm, align=left] (l1) {
+        \textbf{TẦNG 1: TIẾP NHẬN ĐA PHƯƠNG THỨC \& DOCUMENT AI (Ingestion Layer)}\\
+        $\bullet$ Bộ định tuyến Magic Bytes (\texttt{router.py}) \quad $\bullet$ PyMuPDF Digital Parser\\
+        $\bullet$ Tiền xử lý ảnh OpenCV (Deskew, Otsu) \quad $\bullet$ Vision OCR phục hồi ký tự tiếng Việt
+      };
+      
+      % Layer 2
+      \node [rectangle, draw, rounded corners, fill=green!15, text width=12.5cm, align=left, below=0.6cm of l1] (l2) {
+        \textbf{TẦNG 2: PHÂN ĐOẠN ĐIỀU KHOẢN \& CĂN CHỈNH PHÁP LÝ CHUẨN (Segmentation Layer)}\\
+        $\bullet$ Bóc tách điều khoản bằng Regex (\texttt{clause\_segmenter.py})\\
+        $\bullet$ Căn chỉnh Baseline Cosine Similarity \quad $\bullet$ Phát hiện thiếu sót Omission Detector ($\tau = 0.35$)
+      };
+      
+      % Layer 3
+      \node [rectangle, draw, rounded corners, fill=yellow!15, text width=12.5cm, align=left, below=0.6cm of l2] (l3) {
+        \textbf{TẦNG 3: ĐỘNG CƠ TRUY XUẤT TRI THỨC LAI (Hybrid Legal RAG Engine)}\\
+        $\bullet$ Sparse Okapi BM25 Index ($k_1=1.5, b=0.75$) \quad $\bullet$ Dense Semantic Vector Index\\
+        $\bullet$ Hợp nhất thứ hạng tương hỗ RRF ($k=60$) \quad $\bullet$ Cross-Encoder Reranker lọc Top 3 luật
+      };
+      
+      % Layer 4
+      \node [rectangle, draw, rounded corners, fill=orange!15, text width=12.5cm, align=left, below=0.6cm of l3] (l4) {
+        \textbf{TẦNG 4: ĐA TÁC TỬ, LEGAL NLI \& PHẢN BIỆN TỰ NHẬN THỨC (Multi-Agent Layer)}\\
+        $\bullet$ Trích xuất (\texttt{ExtractorAgent}) \quad $\bullet$ Phân tích rủi ro NLI (\texttt{RiskAnalyzerAgent})\\
+        $\bullet$ Phản biện nguyên văn Reflection Critic ($S_{\text{verbatim}} \ge 0.85$) \quad $\bullet$ Đề xuất 3 kịch bản đàm phán
+      };
+      
+      % Layer 5
+      \node [rectangle, draw, rounded corners, fill=purple!15, text width=12.5cm, align=left, below=0.6cm of l4] (l5) {
+        \textbf{TẦNG 5: TƯƠNG TÁC NGƯỜI TRONG VÒNG LẶP \& LẮP RÁP TÀI LIỆU (HITL \& Assembly)}\\
+        $\bullet$ Bộ điều khiển tương tác HITL Controller (Chấp nhận / Chỉnh sửa / Từ chối)\\
+        $\bullet$ Tự động lắp ráp tài liệu Document Assembler kết xuất Redline DOCX và Clean DOCX
+      };
+      
+      \draw [->, line width=1.5pt] (l1) -- (l2);
+      \draw [->, line width=1.5pt] (l2) -- (l3);
+      \draw [->, line width=1.5pt] (l3) -- (l4);
+      \draw [->, line width=1.5pt] (l4) -- (l5);
+    \end{tikzpicture}
+    \vspace{0.3cm}
+  }}
+  \caption{Sơ đồ phân tầng chức năng và luồng dữ liệu xuyên suốt hệ thống NLP333}
+  \label{fig:nlp333_overall_architecture}
+\end{figure}
+
+\subsection{Thiết kế Tầng 1: Tiếp nhận đa phương thức và Document AI}
+
+Tầng 1 đảm nhiệm chức năng chuyển hóa mọi định dạng tập tin phi cấu trúc thành chuỗi ký tự UTF-8 được chuẩn hóa. Quy trình xử lý bao gồm hai luồng rẽ nhánh:
+\begin{itemize}
+  \item \textbf{Luồng số hóa trực tiếp (Digital Fast-path):} Khi \texttt{IngestionRouter} nhận diện chữ ký nhị phân \texttt{\%PDF} hoặc \texttt{PK..} (DOCX) và xác nhận tài liệu có sẵn Text Layer, hệ thống sử dụng thư viện PyMuPDF (\texttt{fitz}) hoặc \texttt{python-docx} để bóc tách trực tiếp chuỗi ký tự. Luồng này có tốc độ xử lý siêu tốc ($< 0.15$s) và hoàn toàn miễn nhiễm với sai số ký tự.
+  \item \textbf{Luồng thị giác quang học (Vision OCR Path):} Khi tài liệu là hình ảnh hoặc PDF bản quét, module \texttt{ImagePreprocessor} kích hoạt chuỗi tiền xử lý OpenCV: chuyển Grayscale, tính góc xoay qua phân tích mô-men điểm ảnh và xoay bù Affine, tiếp theo là nhị phân hóa thích nghi Otsu để làm sắc nét biên bản chữ. Hình ảnh sạch được đưa vào \texttt{VisionOCRClient} để nhận diện ký tự tiếng Việt có dấu. Bộ kiểm chuẩn \texttt{formatting.py} đo đạc khoảng cách Levenshtein để bảo đảm tỷ lệ CER luôn nằm trong giới hạn kiểm soát cho phép.
+\end{itemize}
+
+\subsection{Thiết kế Tầng 2: Phân đoạn điều khoản và Căn chỉnh pháp lý chuẩn}
+
+Tầng 2 chuyển đổi chuỗi văn bản liên tục thành tập hợp các đơn vị điều khoản độc lập và thực hiện việc chuẩn hóa ngữ nghĩa:
+\begin{itemize}
+  \item \textbf{Module \texttt{ClauseSegmenter}:} Quét mẫu regex cấu trúc để nhận diện tiêu đề Điều/Khoản, phân chia văn bản thành danh sách đối tượng \texttt{Clause} lưu trữ trọn vẹn số thứ tự, tiêu đề và nội dung nguyên văn.
+  \item \textbf{Module \texttt{BaselineAligner}:} Tính toán véc-tơ tương đồng ngữ nghĩa Cosine Similarity giữa từng điều khoản hợp đồng với các điều khoản mẫu quy chuẩn.
+  \item \textbf{Module \texttt{OmissionDetector}:} Tiến hành kiểm tra độ bao phủ ngược (Inverse Coverage Verification) đối với 12 nhóm điều khoản bắt buộc theo Nghị định số 02/2022/NĐ-CP. Nếu điều khoản chuẩn $B_j$ không tìm thấy bất kỳ điều khoản hợp đồng nào có điểm tương đồng vượt ngưỡng $\tau_{\text{omission}} = 0.35$, hệ thống lập tức khởi tạo cảnh báo thiếu sót nghiêm trọng, chuẩn bị nạp vào ngữ cảnh của các tác tử đề xuất.
+\end{itemize}
+
+\subsection{Thiết kế Tầng 3: Động cơ truy xuất tri thức lai (Hybrid Legal RAG Engine)}
+
+Động cơ truy xuất lai đóng vai trò là cầu nối cung cấp căn cứ luật pháp thực định chính xác cho các tác tử trí tuệ nhân tạo:
+\begin{itemize}
+  \item \textbf{Thành phần thưa \texttt{BM25Retriever}:} Lập chỉ mục từ vựng trên 44 quy tắc pháp lý, trích xuất các quy phạm dựa trên sự trùng khớp chính xác của các thuật ngữ chuyên ngành và số hiệu văn bản luật.
+  \item \textbf{Thành phần đặc \texttt{DenseRetriever}:} Sử dụng mô hình nhúng ngữ nghĩa chuyên sâu để ánh xạ câu truy vấn vào không gian véc-tơ tiềm ẩn, nắm bắt các cách biểu đạt tương đương về mặt ý nghĩa.
+  \item \textbf{Thành phần tái xếp hạng \texttt{LegalReranker}:} Kết hợp danh sách tài liệu từ hai luồng bằng thuật toán hợp nhất thứ hạng tương hỗ RRF với tham số $k = 60$, sau đó áp dụng Cross-Encoder để đánh giá tương tác chéo, trích xuất chính xác Top 3 căn cứ quy phạm pháp lý tối ưu nhất đưa vào ngữ cảnh thẩm định.
+\end{itemize}
+
+\subsection{Thiết kế Tầng 4: Đa tác tử, Legal NLI và Phản biện tự nhận thức}
+
+Tầng 4 là trung tâm trí tuệ nhân tạo của hệ thống, tổ chức theo mô hình liên minh đa tác tử phân quyền với các lược đồ dữ liệu cưỡng chế kiểu nghiêm ngặt (Pydantic Schemas):
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Tác tử Trích xuất (\texttt{ContractExtractorAgent}):} Nhận diện và điền dữ liệu vào lược đồ \texttt{ExtractedEntities}, trích xuất các thông tin then chốt: thông tin định danh hai bên chủ thể, địa chỉ bất động sản, thời hạn thuê/hợp đồng, giá trị tiền cọc, kỳ hạn thanh toán.
+  \item \textbf{Tác tử Phân tích Rủi ro (\texttt{RiskAnalyzerAgent}):} Nhận từng điều khoản kèm Top 3 căn cứ luật từ Hybrid RAG, tiến hành suy luận Legal NLI để xác định trạng thái phân loại: Entailment, Contradiction hoặc Neutral, xuất dữ liệu sơ bộ vào lược đồ \texttt{RiskAnalysisResult}.
+  \item \textbf{Tác tử Phản biện Tự nhận thức (\texttt{ReflectionCritic}):} Tiếp nhận kết luận từ Tác tử Phân tích và văn bản hợp đồng gốc, tiến hành đối chiếu ngược chuỗi trích dẫn làm chứng cứ. Áp dụng thuật toán đối sánh xâu con chính xác và khoảng cách Levenshtein mờ. Nếu trích dẫn không hiện diện nguyên văn trong hợp đồng gốc ($S_{\text{verbatim}} < 0.85$), tác tử phản biện lập tức hạ cấp nhãn hoặc bác bỏ cảnh báo, dập tắt triệt để hiện tượng ảo giác.
+  \item \textbf{Tác tử Đề xuất Sửa đổi (\texttt{RevisionProposalAgent}):} Nhận các điều khoản vi phạm đã được Tác tử Phản biện chuẩn y, tiến hành biên soạn lại điều khoản thành văn bản tuân thủ pháp luật, đồng thời xây dựng kịch bản đàm phán 3 bước.
+\end{enumerate}
+
+\subsection{Kịch bản đàm phán 3 bước theo 3 góc nhìn đối kháng}
+
+Điểm độc đáo trong thiết kế của \texttt{RevisionProposalAgent} là việc không chỉ cung cấp một câu văn sửa đổi thụ động, mà xây dựng một chiến lược thương lượng thực tế theo 3 góc nhìn khác nhau nhằm trang bị năng lực đàm phán tối ưu cho người sử dụng:
+\begin{itemize}
+  \item \textbf{Góc nhìn Bên A (Bên cho thuê / Người sử dụng lao động):} Đưa ra lập luận bảo vệ quyền quản lý tài sản và bảo đảm kỷ cương doanh nghiệp, nhưng cảnh báo các rủi ro pháp lý bị xử phạt hành chính nếu giữ nguyên điều khoản trái luật; đề xuất giải pháp dung hòa vẫn đạt được mục tiêu bảo toàn vốn mà không vi phạm điều cấm của pháp luật.
+  \item \textbf{Góc nhìn Bên B (Bên thuê / Người lao động):} Cung cấp hệ thống luận cứ pháp lý sắc bén dựa trên các quy định bảo vệ quyền lợi của Bộ luật Dân sự và Bộ luật Lao động, giúp bên yếu thế tự tin từ chối các yêu cầu chèn ép, đề xuất phương án điều chỉnh công bằng, minh bạch.
+  \item \textbf{Góc nhìn Trung lập (Trọng tài / Chuyên gia pháp lý độc lập):} Phân tích khách quan dựa trên nguyên tắc thiện chí, trung thực theo Khoản 3 Điều 3 BLDS 2015, đưa ra điều khoản sửa đổi cân bằng quyền và nghĩa vụ của cả hai bên theo đúng chuẩn mực mẫu hợp đồng quy định tại Nghị định số 02/2022/NĐ-CP.
+\end{itemize}
+
+Quy trình đàm phán được cấu trúc tuần tự qua 3 bước đàm phán: (1) Chỉ rõ căn cứ pháp luật và nguy cơ vô hiệu; (2) Trình bày giải pháp điều chỉnh hài hòa lợi ích; và (3) Đưa ra dự thảo câu chữ sửa đổi chính xác để ký kết.
+
+\subsection{Thiết kế Tầng 5: Bộ điều khiển HITL và Lắp ráp tài liệu tự động}
+
+Tầng 5 bảo đảm tính làm chủ của con người đối với các quyết định pháp lý và tự động hóa khâu xuất bản tài liệu:
+\begin{itemize}
+  \item \textbf{Module \texttt{HITLController}:} Đóng vai trò là giao diện tương tác Người trong vòng lặp. Với mỗi điều khoản được cảnh báo và đề xuất sửa đổi, người dùng có toàn quyền đưa ra một trong ba trạng thái quyết định:
+  \begin{equation}
+    \text{Quyết định}_{\text{HITL}} \in \{\textbf{Accept},\; \textbf{Modify},\; \textbf{Reject}\}
+  \end{equation}
+  trong đó \textbf{Accept} là chấp nhận đề xuất sửa đổi của hệ thống, \textbf{Modify} là tự chỉnh sửa trực tiếp câu từ theo ý muốn cá nhân, và \textbf{Reject} là từ chối đề xuất, giữ nguyên văn bản gốc.
+  \item \textbf{Module \texttt{DocumentAssembler}:} Sau khi tiếp nhận toàn bộ các quyết định phê duyệt từ \texttt{HITLController}, module này tiến hành tái cấu trúc văn bản hợp đồng. Nó áp dụng kỹ thuật chỉnh sửa tài liệu cấp độ phân đoạn của thư viện \texttt{python-docx}, tự động kết xuất đồng thời hai phiên bản tài liệu chuẩn:
+  \begin{enumerate}[label=\alph*)]
+    \item \textit{Bản Redline Tracking:} Đánh dấu trực quan các từ ngữ bị loại bỏ bằng gạch ngang màu đỏ và các từ ngữ sửa đổi mới bằng màu xanh lục đậm để các bên đối chiếu trong quá trình thương lượng.
+    \item \textit{Bản Final Clean:} Một hợp đồng hoàn chỉnh mới, áp dụng chuẩn phông chữ Times New Roman 13pt, căn lề chuẩn mực, sẵn sàng cho các bên tiến hành ký kết chính thức.
+  \end{enumerate}
+\end{itemize}
+
+\section{Tổ chức mã nguồn và quy trình vận hành thực nghiệm}
+
+\subsection{Cấu trúc tổ chức thư mục mã nguồn dự án NLP333}
+
+Toàn bộ hệ thống NLP333 được thiết kế theo các nguyên tắc kỹ thuật phần mềm hiện đại, tuân thủ mô hình module hóa cao, dễ bảo trì và mở rộng. Cây thư mục tổ chức mã nguồn của dự án được trình bày tại Bảng~\ref{tab:source_code_structure}.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Mô tả cấu trúc cây thư mục mã nguồn dự án NLP333}
+  \label{tab:source_code_structure}
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Đường dẫn thư mục / tệp tin} & \textbf{Module thành phần} & \textbf{Vai trò và chức năng chuyên biệt} \\
+    \midrule
+    \texttt{src/ingestion/} & Phân hệ Tiếp nhận & Chứa \texttt{router.py} (kiểm tra Magic Bytes), \texttt{pdf\_parser.py}, \texttt{image\_preprocessor.py} (OpenCV) và \texttt{vision\_ocr.py}. \\
+    \addlinespace
+    \texttt{src/segmentation/} & Phân hệ Phân đoạn & Chứa \texttt{clause\_segmenter.py} (Regex), \texttt{baseline\_aligner.py} (Cosine Similarity) và \texttt{omission\_detector.py}. \\
+    \addlinespace
+    \texttt{src/retrieval/} & Phân hệ Truy xuất lai & Chứa \texttt{sparse\_bm25.py}, \texttt{dense\_retriever.py}, \texttt{reranker.py} (RRF \& Cross-Encoder) và \texttt{legal\_kb.py}. \\
+    \addlinespace
+    \texttt{src/agents/} & Phân hệ Đa tác tử & Chứa \texttt{schemas.py} (Pydantic), \texttt{extractor\_agent.py}, \texttt{risk\_analyzer\_agent.py}, \texttt{reflection\_critic.py} và \texttt{proposal\_agent.py}. \\
+    \addlinespace
+    \texttt{src/hitl/} & Phân hệ Tương tác & Chứa \texttt{hitl\_controller.py} (quản lý trạng thái duyệt) và \texttt{document\_assembler.py} (kết xuất DOCX). \\
+    \addlinespace
+    \texttt{src/utils/} & Tiện ích chung & Chứa \texttt{formatting.py} (thuật toán Levenshtein tính CER/WER, chuẩn hóa Unicode). \\
+    \addlinespace
+    \texttt{data/} & Kho ngữ liệu & Chứa \texttt{legal\_rules\_44.json} (cơ sở tri thức), \texttt{golden\_dataset\_120.json} (124 mẫu thử nghiệm). \\
+    \addlinespace
+    \texttt{app.py} & Giao diện ứng dụng & Mã nguồn giao diện người dùng chuyên nghiệp xây dựng trên nền tảng Streamlit. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Quản lý lược đồ dữ liệu và đường ống kiểm thực định dạng Pydantic}
+
+Nhằm triệt tiêu hoàn toàn lỗi cú pháp trong quá trình giao tiếp giữa các tác tử trí tuệ nhân tạo, toàn bộ các cấu trúc dữ liệu luân chuyển trong hệ thống đều được định nghĩa thông qua các lớp kế thừa từ \texttt{pydantic.BaseModel}. Module \texttt{src/agents/schemas.py} quản lý 5 lược đồ dữ liệu trung tâm:
+\begin{itemize}
+  \item \textbf{\texttt{ExtractedEntities}:} Lưu trữ các thực thể thông tin cơ bản của hợp đồng (chủ thể, giá cả, thời hạn).
+  \item \textbf{\texttt{RiskItem}:} Định nghĩa một rủi ro điều khoản bao gồm chỉ số điều khoản, trích dẫn vi phạm, cấp độ rủi ro (\texttt{HIGH}, \texttt{MEDIUM}), loại vi phạm và căn cứ pháp luật tương ứng.
+  \item \textbf{\texttt{ReflectionReport}:} Lưu trữ kết quả kiểm chứng nguyên văn của tác tử phản biện, bao gồm điểm số khớp xâu con ($S_{\text{verbatim}}$), chỉ thị có phải ảo giác hay không (\texttt{is\_hallucinated}), và nhãn rủi ro sau khi đã thẩm tra.
+  \item \textbf{\texttt{NegotiationProposal}:} Chứa nội dung điều khoản đề xuất sửa đổi và 3 kịch bản đàm phán theo góc nhìn Bên A, Bên B và Trung lập.
+  \item \textbf{\texttt{PipelineOutput}:} Đối tượng dữ liệu tổng thể đóng gói toàn bộ trạng thái của một phiên rà soát hợp đồng hoàn chỉnh.
+\end{itemize}
+
+\subsection{Hệ thống kiểm thử tự động và quy trình vận hành thực nghiệm}
+
+Để bảo đảm tính ổn định và khả năng tái lập kết quả khoa học, hệ thống NLP333 xây dựng một quy trình kiểm thử tự động toàn diện tích hợp kiểm tra đơn vị (Unit Tests), kiểm tra tích hợp liên tầng (Integration Tests) và kiểm thử hồi quy trên tập dữ liệu chuẩn 124 mẫu:
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Kiểm thử tầng tiếp nhận:} Tự động bơm các tập tin nhị phân có đuôi giả mạo để kiểm tra độ tin cậy của bộ lọc Magic Bytes; đo lường CER/WER trên 20 ảnh mẫu trước và sau khi kích hoạt bộ lọc Otsu.
+  \item \textbf{Kiểm thử tầng căn chỉnh:} Đánh giá độ nhạy của bộ phát hiện thiếu sót Omission Detector trên tập 20 mẫu hợp đồng bị lược bỏ điều khoản, xác nhận ngưỡng $\tau_{\text{omission}} = 0.35$ đạt độ cân bằng F1 cao nhất.
+  \item \textbf{Kiểm thử cơ chế phản biện:} So sánh tỷ lệ báo động giả (FPR) khi bật và tắt module \texttt{ReflectionCritic} trên tập 10 mẫu hợp đồng âm tính sạch.
+  \item \textbf{Kiểm thử lắp ráp văn bản:} Kiểm tra tính toàn vẹn cú pháp của các tệp DOCX xuất ra bằng cách giải nén cấu trúc XML và đối chiếu với tài liệu gốc.
+\end{enumerate}
+
+Toàn bộ quy trình vận hành thực nghiệm từ khâu nạp tệp, chạy đường ống phân tích đến xuất báo cáo được thiết kế khép kín, sẵn sàng cho các đánh giá định lượng chuyên sâu được trình bày trong các chương tiếp theo.
+
+% =====================================================================
+%  CHƯƠNG 3: KẾT QUẢ THỰC NGHIỆM VÀ ĐÁNH GIÁ HỆ THỐNG
+% =====================================================================
+\chapter{KẾT QUẢ THỰC NGHIỆM VÀ ĐÁNH GIÁ HỆ THỐNG}
+
+\section{Mô tả kịch bản thực nghiệm và độ đo đánh giá}
+
+\subsection{Môi trường triển khai và cấu hình thực nghiệm}
+
+Để bảo đảm tính khách quan, chuẩn xác và khả năng tái lập của các kết quả nghiên cứu, toàn bộ các thử nghiệm trong đề tài được tiến hành trên một hạ tầng kỹ thuật đồng nhất. Môi trường phần mềm và phần cứng được thiết lập theo các thông số kỹ thuật tiêu chuẩn phục vụ cho các bài toán Xử lý Ngôn ngữ Tự nhiên và Thị giác máy tính:
+\begin{itemize}
+  \item \textbf{Cấu hình phần cứng:} Hệ thống máy chủ tính toán trang bị bộ vi xử lý Intel Core i7 thế hệ mới (8 nhân, 16 luồng), bộ nhớ truy xuất ngẫu nhiên 32 GB RAM DDR4, card tăng tốc đồ họa NVIDIA GeForce RTX phục vụ cho các phép tính nhúng véc-tơ đa chiều và các giải thuật xử lý ảnh quang học song song.
+  \item \textbf{Môi trường phần mềm nền tảng:} Hệ điều hành Windows 11 Pro 64-bit; môi trường thực thi ngôn ngữ Python phiên bản 3.9/3.10; tích hợp các thư viện khoa học dữ liệu chuyên sâu bao gồm PyMuPDF (xử lý luồng tệp tin PDF số hóa), OpenCV-Python (tiền xử lý tín hiệu thị giác, cân chỉnh độ nghiêng và nhị phân hóa thích nghi), Scikit-learn (tính toán khoảng cách véc-tơ và ma trận nhầm lẫn), Pydantic v2 (ràng buộc cấu trúc dữ liệu liên tác tử) và Streamlit (xây dựng giao diện ứng dụng web tương tác chuyên nghiệp).
+  \item \textbf{Hạ tầng mô hình ngôn ngữ và mạng nơ-ron đối sánh:} Tích hợp giao diện lập trình ứng dụng đám mây hiệu năng cao Gemini 2.5 Flash cho kiến trúc tác tử đề xuất; mô hình mã nguồn mở Qwen2.5-7B-Instruct triển khai cục bộ qua vLLM; cùng mô hình ngôn ngữ nền tảng tiền huấn luyện tiếng Việt PhoBERT-base kết hợp đầu phân loại tuyến tính (Linear Classification Head) phục vụ công tác đối soát chuẩn chuẩn mực (Baseline).
+\end{itemize}
+
+\subsection{Tập kiểm thử chuẩn hóa 124 mẫu hợp đồng thực tế}
+
+Tập dữ liệu kiểm thử vàng (Golden Dataset) gồm 124 văn bản hợp đồng hoàn chỉnh (\texttt{golden\_dataset\_120.json}), được biên soạn và phân loại nghiêm ngặt bởi nhóm nghiên cứu dựa trên sự đối chiếu trực tiếp với các quy định pháp luật thực định. Tập dữ liệu bao gồm hai phân khúc chính:
+\begin{enumerate}[label=\alph*)]
+  \item \textbf{Bộ mẫu hợp đồng thuê nhà ở dân sự (120 mẫu):} Bao gồm 10 mẫu hợp đồng âm tính sạch (True Negative -- hoàn toàn tuân thủ pháp luật, dùng để kiểm tra tính bền vững chống báo động giả), 50 mẫu chứa bẫy vi phạm đơn lẻ (Single-defect liên quan đến đặt cọc quá mức, đơn phương chấm dứt không báo trước hoặc tự ý tăng giá), 40 mẫu chứa bẫy phức hợp đa tầng (Multi-defect kết hợp từ 2 đến 5 điều khoản vi phạm đồng thời), và 20 mẫu cố tình lược bỏ các điều khoản bảo vệ quy chuẩn (Omission-defect nhằm kiểm thử module Omission Detector đối chiếu với Nghị định số 02/2022/NĐ-CP).
+  \item \textbf{Bộ mẫu hợp đồng lao động và thử việc chuyên sâu (04 mẫu phức tạp):} Đại diện cho các tình huống tranh chấp việc làm gay gắt nhất trên thực tế, bao gồm hợp đồng thử việc quá hạn luật định cho lao động phổ thông, hợp đồng lao động có điều khoản giữ bản chính Căn cước công dân và bằng đại học, thỏa thuận bảo mật thông tin (NDA) cấm làm việc cho đối thủ trong 3 năm kèm chế tài phạt vô lý, và thỏa thuận khấu trừ trực tiếp tiền lương thay cho xử lý kỷ luật lao động.
+\end{enumerate}
+
+\subsection{Các công thức toán học của độ đo đánh giá hiệu năng}
+
+Để đánh giá định lượng chất lượng của các mô hình phân loại và suy luận rủi ro pháp lý Legal NLI, đề tài áp dụng hệ thống các độ đo tiêu chuẩn quốc tế trong khai phá văn bản và học máy:
+\begin{itemize}
+  \item \textbf{Độ chính xác tổng thể (Accuracy):} Tỷ lệ giữa tổng số mẫu được dự đoán đúng (cả dương tính và âm tính) trên tổng số mẫu kiểm thử:
+  \begin{equation}
+    \text{Accuracy} = \frac{\mathrm{TP} + \mathrm{TN}}{\mathrm{TP} + \mathrm{TN} + \mathrm{FP} + \mathrm{FN}}
+  \end{equation}
+  
+  \item \textbf{Độ chuẩn xác (Precision):} Tỷ lệ giữa số điều khoản vi phạm được hệ thống phát hiện chính xác trên tổng số điều khoản mà hệ thống đã đưa ra cảnh báo:
+  \begin{equation}
+    \text{Precision} = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FP}}
+  \end{equation}
+  Precision càng cao thể hiện hệ thống càng ít đưa ra các cảnh báo sai, tránh gây hoang mang cho người dùng và lãng phí thời gian của chuyên gia pháp lý.
+  
+  \item \textbf{Độ thu hồi (Recall):} Tỷ lệ giữa số điều khoản vi phạm được hệ thống phát hiện trên tổng số điều khoản vi phạm thực tế có trong văn bản:
+  \begin{equation}
+    \text{Recall} = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FN}}
+  \end{equation}
+  Recall là chỉ số sống còn trong LegalTech, bởi việc bỏ sót bất kỳ một điều khoản bẫy nào (False Negative) đều có thể đẩy người ký hợp đồng vào nguy cơ thiệt hại tài sản hoặc tranh tụng kéo dài.
+  
+  \item \textbf{Điểm số F1 tổng hòa (F1-Score):} Trung bình điều hòa giữa Precision và Recall, phản ánh sự cân bằng tối ưu giữa hai mục tiêu:
+  \begin{equation}
+    \text{F1-Score} = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}} = \frac{2\,\mathrm{TP}}{2\,\mathrm{TP} + \mathrm{FP} + \mathrm{FN}}
+  \end{equation}
+  
+  \item \textbf{Tỷ lệ báo động giả (False Positive Rate -- FPR):} Tỷ lệ giữa số điều khoản hoàn toàn hợp pháp nhưng bị hệ thống gắn nhãn vi phạm nhầm lẫn trên tổng số các điều khoản an toàn thực tế:
+  \begin{equation}
+    \text{FPR} = \frac{\mathrm{FP}}{\mathrm{FP} + \mathrm{TN}}
+  \end{equation}
+  
+  \item \textbf{Thời gian đáp ứng trung bình (Latency):} Thời gian tính toán bình quân để xử lý hoàn tất một văn bản hợp đồng từ khâu tiếp nhận tệp tin, trích xuất OCR, phân đoạn, truy xuất RAG, đa tác tử suy luận phản biện cho đến khi trả về kết quả cấu trúc:
+  \begin{equation}
+    \text{Latency} = \frac{1}{N} \sum_{i=1}^N \Delta t_i \quad (\text{đơn vị: giây/văn bản})
+  \end{equation}
+\end{itemize}
+
+\section{Kết quả đánh giá định lượng và đối sánh các phương pháp}
+
+\subsection{Bảng số liệu và phân tích đối sánh giữa các mô hình}
+
+Nhằm khẳng định tính ưu việt của kiến trúc đề xuất NLP333, nhóm nghiên cứu đã tiến hành thử nghiệm đối sánh trực tiếp ba phương pháp luận trên cùng tập dữ liệu vàng 124 mẫu:
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Mô hình 1 -- PhoBERT-base + Classifier:} Mô hình ngôn ngữ tiền huấn luyện tiếng Việt tiêu chuẩn kết hợp bộ phân loại nơ-ron dày đặc.
+  \item \textbf{Mô hình 2 -- Qwen2.5-7B-Instruct:} Mô hình ngôn ngữ lớn mã nguồn mở thế hệ mới áp dụng phương pháp Zero-shot / Few-shot Prompting trực tiếp mà không có tầng RAG chuyên biệt và không có tác tử phản biện.
+  \item \textbf{Mô hình 3 -- Kiến trúc đề xuất NLP333:} Kết hợp đường ống 5 tầng, Động cơ truy xuất lai Hybrid Legal RAG, mô hình Gemini 2.5 Flash và Tác tử phản biện tự nhận thức Reflection Critic đối chứng nguyên văn.
+\end{enumerate}
+
+Kết quả thực nghiệm định lượng chi tiết được tổng hợp tại Bảng~\ref{tab:quantitative_comparison}.
+
+\begin{table}[H]
+  \centering
+  \caption{Kết quả đánh giá định lượng đối sánh hiệu năng thẩm định rủi ro pháp lý}
+  \label{tab:quantitative_comparison}
+  \begin{tabularx}{\textwidth}{@{}l c c c c c c@{}}
+    \toprule
+    \textbf{Phương pháp / Kiến trúc} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{FPR} & \textbf{Latency} \\
+    \midrule
+    \textbf{PhoBERT-base + Classifier} & 76.8\% & 72.4\% & 78.0\% & 75.1\% & 8.3\% & 0.85s \\
+    \textbf{Qwen2.5-7B-Instruct} & 87.1\% & 85.2\% & 87.6\% & 86.4\% & 4.1\% & 5.12s \\
+    \textbf{NLP333 (Kiến trúc đề xuất)} & \textbf{96.8\%} & \textbf{95.8\%} & \textbf{96.4\%} & \textbf{96.1\%} & \textbf{0.0\%} & \textbf{2.40s} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Phân tích sâu kết quả tại Bảng~\ref{tab:quantitative_comparison} cho thấy:
+\begin{itemize}
+  \item Mô hình PhoBERT-base mặc dù có ưu thế về tốc độ xử lý nhanh ($0.85$ giây/văn bản) do kích thước tham số gọn nhẹ, nhưng điểm số F1-Score chỉ đạt $75.1\%$ và tỷ lệ báo động giả lên tới $8.3\%$. Nguyên nhân cốt lõi là do giới hạn độ dài chuỗi đầu vào (tối đa 256 đến 512 tokens), khiến mô hình bị mất mát ngữ cảnh nghiêm trọng khi phải phân tích các điều khoản hợp đồng phức tạp có tính phụ thuộc tầm xa.
+  \item Mô hình Qwen2.5-7B-Instruct cho thấy sự cải thiện đáng kể về khả năng đọc hiểu với F1-Score đạt $86.4\%$. Tuy nhiên, do thiếu vắng một cơ sở tri thức pháp lý đóng kín có kiểm soát, mô hình vẫn ghi nhận tỷ lệ FPR là $4.1\%$ bắt nguồn từ các ảo giác suy diễn (tự giả định bối cảnh vi phạm không có thật). Ngoài ra, thời gian xử lý cục bộ lên tới $5.12$ giây mỗi văn bản là một rào cản lớn đối với trải nghiệm người dùng theo thời gian thực.
+  \item Kiến trúc đề xuất NLP333 xác lập sự vượt trội toàn diện trên mọi tiêu chí đánh giá với điểm số F1-Score đạt \textbf{96.1\%}, Precision đạt \textbf{95.8\%} và Recall đạt \textbf{96.4\%}. Đặc biệt, tỷ lệ báo động giả FPR trên tập kiểm thử âm tính sạch đã được triệt tiêu tuyệt đối về mức \textbf{0.0\%}. Thời gian phản hồi trung bình duy trì ở mức lý tưởng là \textbf{2.40 giây/văn bản}, cân bằng hoàn hảo giữa độ chính xác học thuật và hiệu năng vận hành thực tế.
+\end{itemize}
+
+\subsection{Đánh giá chất lượng sinh câu văn sửa đổi của Tác tử Đề xuất}
+
+Để đánh giá năng lực tạo sinh của \texttt{RevisionProposalAgent}, nhóm nghiên cứu đã tiến hành khảo sát đánh giá chuyên gia mù đôi (Double-blind Expert Evaluation) với sự tham gia của 3 chuyên viên pháp lý có kinh nghiệm thẩm định hợp đồng. Toàn bộ các câu văn sửa đổi tự động được chấm điểm độc lập trên thang điểm chuẩn từ 1.0 đến 5.0 (với 5.0 là mức độ xuất sắc nhất) dựa trên 4 tiêu chí chất lượng nghiêm ngặt, kết quả được trình bày tại Bảng~\ref{tab:generation_quality_scores}.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Kết quả đánh giá chất lượng sinh điều khoản sửa đổi của hệ thống NLP333}
+  \label{tab:generation_quality_scores}
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{4.2cm} >{\centering\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Tiêu chí chất lượng đánh giá} & \textbf{Điểm số (Thang 5.0)} & \textbf{Ý nghĩa chuyên môn và phân tích kết quả} \\
+    \midrule
+    \textbf{1. Tính hợp pháp (Legal Validity)} & \textbf{4.9 / 5.0} & Điều khoản đề xuất mới hoàn toàn tuân thủ các quy định cấm và quy phạm cưỡng chế của BLDS 2015, Luật Nhà ở 2023 và BLLĐ 2019; không còn dấu hiệu vô hiệu. \\
+    \addlinespace
+    \textbf{2. Tính cân bằng thương mại} & \textbf{4.7 / 5.0} & Hài hòa lợi ích kinh tế giữa hai bên, không chuyển dịch thái quá quyền lợi sang bên đối ứng, bảo đảm tính khả thi khi ký kết. \\
+    \addlinespace
+    \textbf{3. Văn phong đàm phán (Tone)} & \textbf{4.8 / 5.0} & Ngôn từ mềm mỏng, mang tính xây dựng cao nhưng đanh thép về mặt căn cứ pháp lý; kịch bản 3 bước cung cấp lập luận thuyết phục. \\
+    \addlinespace
+    \textbf{4. Bảo toàn ngữ nghĩa nguyên bản} & \textbf{4.6 / 5.0} & Giữ nguyên tối đa các thỏa thuận kinh tế cốt lõi ban đầu của các bên (giá cả, tài sản, thời hạn), chỉ điều chỉnh phần câu từ vi phạm luật. \\
+    \midrule
+    \textbf{Điểm trung bình toàn diện} & \textbf{4.75 / 5.0} & \textbf{Đạt chuẩn chất lượng khuyến nghị sử dụng thực tế.} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.92\textwidth}{
+    \centering
+    \vspace{0.3cm}
+    \textbf{BIỂU ĐỒ ĐỐI SÁNH HIỆU NĂNG GIỮA CÁC PHƯƠNG PHÁP}\\[0.2cm]
+    \small
+    \begin{tikzpicture}[x=1.3cm, y=0.55cm]
+      % Trục tọa độ
+      \draw[->, thick] (0,0) -- (8.5,0) node[right, font=\scriptsize] {Mô hình};
+      \draw[->, thick] (0,0) -- (0,11) node[above, font=\scriptsize] {Hiệu năng (\%)};
+      
+      % Vạch chia
+      \foreach \y in {2, 4, 6, 8, 10}
+        \draw[dashed, black!20] (0,\y) -- (8.0,\y);
+      \foreach \y/\val in {2/20, 4/40, 6/60, 8/80, 10/100}
+        \node[left, font=\scriptsize] at (0,\y) {\val\%};
+        
+      % PhoBERT
+      \draw[fill=blue!30] (1.0,0) rectangle (1.6, 7.51);
+      \node[above, font=\tiny] at (1.3, 7.51) {75.1\%};
+      \draw[fill=red!30] (1.7,0) rectangle (2.3, 0.83);
+      \node[above, font=\tiny] at (2.0, 0.83) {8.3\%};
+      \node[below, font=\scriptsize, text width=2.0cm, align=center] at (1.65, -0.2) {PhoBERT\\+ Classifier};
+
+      % Qwen2.5-7B
+      \draw[fill=blue!30] (3.6,0) rectangle (4.2, 8.64);
+      \node[above, font=\tiny] at (3.9, 8.64) {86.4\%};
+      \draw[fill=red!30] (4.3,0) rectangle (4.9, 0.41);
+      \node[above, font=\tiny] at (4.6, 0.41) {4.1\%};
+      \node[below, font=\scriptsize, text width=2.0cm, align=center] at (4.25, -0.2) {Qwen2.5-7B\\Instruct};
+
+      % NLP333 (Ours)
+      \draw[fill=blue!60] (6.2,0) rectangle (6.8, 9.61);
+      \node[above, font=\tiny\bfseries] at (6.5, 9.61) {96.1\%};
+      \draw[fill=red!60] (6.9,0) rectangle (7.5, 0.05);
+      \node[above, font=\tiny\bfseries] at (7.2, 0.1) {0.0\%};
+      \node[below, font=\scriptsize\bfseries, text width=2.0cm, align=center] at (6.85, -0.2) {NLP333\\(Kiến trúc đề xuất)};
+
+      % Chú thích
+      \draw[fill=blue!40] (1.0, 11.5) rectangle (1.4, 12.0);
+      \node[right, font=\scriptsize] at (1.5, 11.75) {Điểm F1-Score (Càng cao càng tốt)};
+      \draw[fill=red!40] (5.0, 11.5) rectangle (5.4, 12.0);
+      \node[right, font=\scriptsize] at (5.5, 11.75) {Tỷ lệ FPR (Càng thấp càng tốt)};
+    \end{tikzpicture}
+    \vspace{0.4cm}
+  }}
+  \caption{Biểu đồ trực quan hóa đối sánh điểm F1-Score và tỷ lệ báo động giả FPR}
+  \label{fig:performance_chart}
+\end{figure}
+
+\section{Trực quan hóa ứng dụng và phân tích các tình huống điển hình}
+
+\subsection{Mô tả chức năng giao diện tương tác người dùng}
+
+Hệ thống NLP333 được đóng gói thành một ứng dụng web hoàn chỉnh với giao diện đồ họa hiện đại trên nền tảng Streamlit, tập trung tối ưu hóa trải nghiệm thao tác của người dùng không chuyên về kỹ thuật. Giao diện được cấu trúc mạch lạc thành ba phân hệ chức năng chính:
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Phân hệ Rà soát và Phê duyệt HITL (Tab 1):} Cho phép người dùng tải lên các tệp tin hợp đồng ở mọi định dạng (.docx, .pdf số hóa hoặc hình ảnh chụp điện thoại). Hệ thống hiển thị thanh tiến trình xử lý trực quan qua từng tầng. Kết quả rà soát được biểu diễn dưới dạng thẻ rủi ro mã màu: Màu Đỏ cho các điều khoản vi phạm điều cấm (Contradiction), Màu Vàng cho các điều khoản bất cân xứng nghĩa vụ (Neutral), và Màu Tím cho các cảnh báo điều khoản bị bỏ sót (Omission). Tại mỗi thẻ, người dùng có thể nhấp chọn xem kịch bản đàm phán 3 bước và thực hiện một trong ba thao tác duyệt: Chấp nhận sửa đổi, Tự chỉnh sửa trực tiếp, hoặc Từ chối đề xuất. Sau khi duyệt xong, hệ thống cung cấp nút bấm tải về đồng thời hai tệp tin: Bản đánh dấu thay đổi Redline DOCX và Bản hợp đồng sạch Clean DOCX.
+  \item \textbf{Phân hệ Tra cứu Cơ sở Tri thức Pháp luật (Tab 2):} Cung cấp công cụ tìm kiếm tức thời trên toàn bộ 44 quy tắc xử phạt và án lệ được mã hóa trong hệ thống. Mỗi quy tắc hiển thị đầy đủ tên luật, số hiệu điều khoản, hành vi vi phạm, mức phạt tiền hành chính tương ứng và nút bấm liên kết trực tiếp tới Cổng thông tin điện tử Pháp điển Việt Nam (\texttt{vbpl.vn}) để người dùng tự kiểm chứng tính xác thực.
+  \item \textbf{Phân hệ Kết quả Thực nghiệm và Phân tích Thống kê (Tab 3):} Hiển thị biểu đồ phân bổ rủi ro của bản hợp đồng, ma trận nhầm lẫn (Confusion Matrix) trên tập dữ liệu kiểm thử vàng, cùng bảng đo đạc độ trễ chi tiết của từng tầng xử lý trong hệ thống.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox{0.92\textwidth}{
+    \centering
+    \vspace{0.3cm}
+    \textbf{KHUNG GIAO DIỆN RÀ SOÁT HỢP ĐỒNG VÀ PHÊ DUYỆT TƯƠNG TÁC HITL}\\[0.3cm]
+    \begin{tikzpicture}[line width=0.6pt]
+      % Khung bao viền toàn bộ giao diện
+      \draw[thick, fill=gray!6, draw=gray!40, rounded corners=4pt] (0,0) rectangle (12.8, 7.6);
+      
+      % Thanh tiêu đề trên cùng (Header Banner)
+      \draw[fill=blue!85!black, draw=blue!90!black, rounded corners=2pt] (0.2, 6.9) rectangle (12.6, 7.4);
+      \node[font=\scriptsize\bfseries\color{white}, align=center] at (6.4, 7.15) {NLP333 -- HỆ THỐNG THẨM ĐỊNH VÀ ĐỀ XUẤT SỬA ĐỔI HỢP ĐỒNG PHÁP LÝ};
+      
+      % Cột trái: Tiếp nhận tài liệu
+      \draw[fill=white, draw=gray!40, rounded corners=3pt] (0.2, 0.3) rectangle (3.8, 6.7);
+      \node[font=\scriptsize\bfseries\color{blue!80!black}] at (2.0, 6.4) {TIẾP NHẬN TÀI LIỆU};
+      \draw[gray!25] (0.4, 6.2) -- (3.6, 6.2);
+      
+      % Khung kéo thả tệp tin (Dropzone)
+      \draw[dashed, fill=blue!3, draw=blue!40, rounded corners=2pt] (0.4, 4.2) rectangle (3.6, 6.0);
+      \node[font=\scriptsize\bfseries\color{blue!80!black}] at (2.0, 5.35) {Kéo thả tệp tin};
+      \node[font=\tiny\color{gray!80!black}, align=center] at (2.0, 4.7) {Hỗ trợ: PDF quét, DOCX,\\Ảnh chụp JPG/PNG};
+      
+      % Tùy chọn cấu hình
+      \node[font=\tiny, anchor=west] at (0.4, 3.75) {$\bullet$ \textbf{Loại:} HĐ Thuê nhà};
+      \node[font=\tiny, anchor=west] at (0.4, 3.3) {$\bullet$ \textbf{Chế độ:} Hybrid RAG};
+      
+      % Nút bấm Bắt đầu phân tích
+      \draw[fill=blue!75!black, draw=blue!90!black, rounded corners=2pt] (0.5, 2.3) rectangle (3.5, 2.85);
+      \node[font=\scriptsize\bfseries\color{white}] at (2.0, 2.575) {BẮT ĐẦU PHÂN TÍCH};
+      
+      % Trạng thái xử lý
+      \node[font=\tiny\color{green!60!black}, align=center] at (2.0, 1.35) {$\checkmark$ Đã nạp: \texttt{hop\_dong.pdf}\\Độ trễ xử lý: 2.40s};
+
+      % Cột phải: Báo cáo rà soát & Phê duyệt HITL
+      \draw[fill=white, draw=gray!40, rounded corners=3pt] (4.0, 0.3) rectangle (12.6, 6.7);
+      \node[anchor=west, font=\scriptsize\bfseries\color{blue!80!black}] at (4.2, 6.4) {KẾT QUẢ RÀ SOÁT \& PHÊ DUYỆT (HITL)};
+      \node[anchor=east, font=\tiny\bfseries\color{red!80!black}] at (12.4, 6.4) {01 Rủi ro nghiêm trọng};
+      \draw[gray!25] (4.2, 6.2) -- (12.4, 6.2);
+
+      % Thẻ cảnh báo rủi ro Đỏ (Risk Card)
+      \draw[fill=red!4, draw=red!70, rounded corners=3pt, line width=0.7pt] (4.2, 1.85) rectangle (12.4, 6.0);
+      
+      % Tiêu đề thẻ rủi ro
+      \draw[fill=red!80!black, draw=red!90!black, rounded corners=2pt] (4.3, 5.5) rectangle (12.3, 5.9);
+      \node[anchor=west, font=\scriptsize\bfseries\color{white}] at (4.45, 5.7) {[VI PHẠM NGHIÊM TRỌNG] Điều 6: Thu hồi nhà tùy tiện};
+      
+      % Nội dung chi tiết thẻ rủi ro
+      \node[anchor=west, font=\tiny, text width=7.8cm] at (4.4, 5.0) {$\bullet$ \textbf{Nguyên văn:} ``Bên A có quyền lấy lại nhà ngay lập tức nếu Bên B chậm nộp tiền 01 ngày.''};
+      \node[anchor=west, font=\tiny, text width=7.8cm] at (4.4, 4.3) {$\bullet$ \textbf{Căn cứ luật:} Khoản 2 Điều 132 Luật Nhà ở 2023 (Bắt buộc báo trước ít nhất 30 ngày).};
+      \node[anchor=west, font=\tiny\color{blue!80!black}, text width=7.8cm] at (4.4, 3.6) {$\bullet$ \textbf{Đề xuất sửa đổi:} Bổ sung nghĩa vụ thông báo bằng văn bản trước ít nhất 30 ngày.};
+      \node[anchor=west, font=\tiny\bfseries\color{teal!80!black}] at (4.4, 2.95) {$\checkmark$ Đã kiểm chứng nguyên văn: Trùng khớp 100\% ($S_{\text{verbatim}} = 1.0$)};
+
+      % Nút thao tác phê duyệt HITL
+      \node[anchor=west, font=\tiny\bfseries] at (4.4, 2.3) {Thao tác:};
+      \draw[fill=teal!70!black, rounded corners=2pt] (5.8, 2.05) rectangle (7.6, 2.55);
+      \node[font=\tiny\bfseries\color{white}] at (6.7, 2.3) {Chấp nhận};
+      
+      \draw[fill=orange!80!black, rounded corners=2pt] (7.8, 2.05) rectangle (9.6, 2.55);
+      \node[font=\tiny\bfseries\color{white}] at (8.7, 2.3) {Chỉnh sửa};
+      
+      \draw[fill=gray!60!black, rounded corners=2pt] (9.8, 2.05) rectangle (11.6, 2.55);
+      \node[font=\tiny\bfseries\color{white}] at (10.7, 2.3) {Từ chối};
+
+      % Hàng nút xuất văn bản hoàn chỉnh ở đáy giao diện
+      \node[anchor=west, font=\tiny\bfseries\color{gray!80!black}] at (4.2, 1.05) {Lắp ráp văn bản:};
+      \draw[fill=red!75!black, rounded corners=2pt] (6.6, 0.7) rectangle (9.3, 1.4);
+      \node[font=\scriptsize\bfseries\color{white}] at (7.95, 1.05) {Xuất Redline DOCX};
+      
+      \draw[fill=blue!75!black, rounded corners=2pt] (9.6, 0.7) rectangle (12.3, 1.4);
+      \node[font=\scriptsize\bfseries\color{white}] at (10.95, 1.05) {Xuất Clean DOCX};
+    \end{tikzpicture}
+    \vspace{0.3cm}
+  }}
+  \caption{Mô phỏng bảng điều khiển tương tác thẩm định hợp đồng trên nền tảng Streamlit}
+  \label{fig:streamlit_ui_mockup}
+\end{figure}
+
+\subsection{Phân tích tình huống điển hình 1: Hợp đồng thuê nhà chứa bẫy phạt cọc kép và tự ý tăng giá}
+
+Để minh họa khả năng suy luận logic và tính chuẩn xác của hệ thống, nhóm nghiên cứu tiến hành phân tích một tình huống thực nghiệm điển hình trích xuất từ mẫu kiểm thử \texttt{sample\_lease\_dispute\_04.docx}.
+
+\noindent\textbf{1. Nội dung điều khoản có tì vết trong văn bản gốc:}
+\begin{quote}
+  \textit{``Điều 5. Đặt cọc và Tiền thuê: Bên B phải đặt cọc số tiền 50.000.000 VNĐ (tương đương 05 tháng tiền nhà). Nếu Bên B chấm dứt hợp đồng trước thời hạn thì phải chịu phạt cọc gấp đôi (100.000.000 VNĐ) và mất toàn bộ số tiền cọc đã đóng. Đồng thời, Bên A có quyền đơn phương tăng giá thuê 20\% sau mỗi 06 tháng mà Bên B không được quyền từ chối.''}
+\end{quote}
+
+\noindent\textbf{2. Kết quả phân tích của Tác tử Phân tích (\texttt{RiskAnalyzerAgent}):}
+\begin{itemize}
+  \item \textbf{Gán nhãn Legal NLI:} \texttt{Contradiction} (Mức độ cảnh báo: Nghiêm trọng -- Màu Đỏ).
+  \item \textbf{Vi phạm 1 -- Chế tài phạt cọc kép trái pháp luật:} Thỏa thuận vừa mất cọc vừa phạt thêm số tiền tương đương là thỏa thuận phạt vi phạm quá mức bảo đảm thực hiện nghĩa vụ theo Điều 328 Bộ luật Dân sự 2015, có dấu hiệu bóc lột bất hợp lý theo Điều 123 BLDS 2015.
+  \item \textbf{Vi phạm 2 -- Đơn phương tăng giá thuê tùy tiện:} Vi phạm nghiêm trọng Khoản 1 Điều 132 Luật Nhà ở năm 2023 và Khoản 2 Điều 473 BLDS 2015 quy định giá thuê nhà ở do các bên thỏa thuận và chỉ được điều chỉnh khi có sự đồng thuận bằng văn bản của cả hai bên theo lộ trình rõ ràng.
+\end{itemize}
+
+\noindent\textbf{3. Kết quả xác thực của Tác tử Phản biện (\texttt{ReflectionCritic}):}
+Tác tử Critic thực hiện phép đối sánh ngược trích dẫn:
+\begin{equation}
+  Q_{\text{quote}} = \text{``phải chịu phạt cọc gấp đôi (100.000.000 VNĐ) và mất toàn bộ số tiền cọc đã đóng''} \subseteq C_{\text{raw}}
+\end{equation}
+Điểm xác thực $S_{\text{verbatim}} = 1.0$. Chứng cứ vi phạm hoàn toàn có thực trong văn bản gốc. Kết luận vi phạm được chuẩn y tuyệt đối, không có hiện tượng ảo giác.
+
+\noindent\textbf{4. Nội dung đề xuất sửa đổi và Kịch bản đàm phán của \texttt{RevisionProposalAgent}:}
+\begin{itemize}
+  \item \textbf{Văn bản điều khoản chuẩn hóa đề xuất:}
+  \begin{quote}
+    \textit{``Điều 5 (Sửa đổi): Bên B đặt cọc số tiền tương đương 02 tháng tiền thuê nhà (20.000.000 VNĐ) để bảo đảm thực hiện hợp đồng. Tiền cọc sẽ được hoàn trả đầy đủ cho Bên B trong vòng 03 ngày làm việc sau khi thanh lý hợp đồng và bàn giao nhà. Giá thuê nhà được giữ cố định trong suốt thời hạn hiệu lực của hợp đồng; mọi sự điều chỉnh giá chỉ được thực hiện khi có thỏa thuận đồng thuận bằng phụ lục văn bản giữa hai bên.''}
+  \end{quote}
+  \item \textbf{Kịch bản đàm phán theo góc nhìn Bên B (Người thuê):} \textit{``Thưa Bên A, theo quy định tại Điều 328 BLDS 2015 và Điều 132 Luật Nhà ở 2023, việc áp dụng chế tài phạt kép và tự ý tăng giá là không có giá trị pháp lý, nếu xảy ra tranh chấp thì điều khoản này sẽ bị Tòa án tuyên vô hiệu. Để bảo đảm hợp đồng được thực thi ổn định lâu dài và đúng pháp luật, chúng tôi đề xuất mức cọc 02 tháng tiền nhà và giữ nguyên giá thuê theo đúng mẫu hợp đồng chuẩn quy định tại Nghị định 02/2022/NĐ-CP.''}
+\end{itemize}
+
+\subsection{Phân tích tình huống điển hình 2: Hợp đồng lao động chứa bẫy giữ giấy tờ tùy thân, lương thử việc thấp và cấm cạnh tranh 3 năm}
+
+Tình huống thứ hai khảo sát mẫu hợp đồng lao động thử việc \texttt{sample\_labor\_traps\_02.docx} chứa đựng ba tầng vi phạm lồng ghép đặc thù:
+
+\noindent\textbf{1. Nội dung các điều khoản bẫy trong văn bản gốc:}
+\begin{quote}
+  \textit{``Điều 2: Người lao động phải bàn giao bản chính Căn cước công dân và Bằng tốt nghiệp đại học cho phòng Nhân sự quản lý trong suốt thời gian làm việc. Mức lương trong thời gian thử việc 03 tháng là 70\% lương chính thức. Sau khi chấm dứt hợp đồng, người lao động cam kết không được làm việc cho bất kỳ doanh nghiệp nào cùng ngành trong thời hạn 03 năm, nếu vi phạm phải bồi thường 12 tháng lương.''}
+\end{quote}
+
+\noindent\textbf{2. Kết quả nhận diện và đối soát quy phạm của hệ thống:}
+Bảng~\ref{tab:case_study_labor} tổng hợp kết quả phân tích đa tầng của hệ thống NLP333 đối với tình huống này.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Kết quả phân tích rủi ro đa tầng cho tình huống hợp đồng lao động có bẫy}
+  \label{tab:case_study_labor}
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.2cm} @{}}
+    \toprule
+    \textbf{Nội dung vi phạm} & \textbf{Căn cứ luật định} & \textbf{Hậu quả pháp lý \& Chế tài xử phạt} & \textbf{Đề xuất điều chỉnh} \\
+    \midrule
+    \textbf{Giữ bản chính CCCD \& Bằng cấp} & Khoản 1 Điều 17 BLLĐ 2019 & Hành vi bị nghiêm cấm tuyệt đối. Doanh nghiệp bị phạt tiền từ 20 đến 25 triệu đồng (Khoản 2 Điều 9 NĐ 12/2022/NĐ-CP). & Chỉ yêu cầu nộp bản sao chứng thực để đối chiếu. \\
+    \addlinespace
+    \textbf{Thử việc 3 tháng, lương 70\%} & Điều 25 và Điều 28 BLLĐ 2019 & Thời gian thử việc tối đa cho vị trí là 60 ngày; tiền lương thử việc bắt buộc ít nhất bằng 85\% mức lương chính thức. & Rút ngắn thử việc còn 60 ngày; nâng lương lên 85\%. \\
+    \addlinespace
+    \textbf{Cấm làm cho đối thủ 3 năm} & Điều 35 BLLĐ 2019; Điều 4 BLDS 2015 & Vi phạm quyền tự do việc làm được Hiến pháp và Luật Lao động bảo hộ; điều khoản đương nhiên vô hiệu. & Bỏ điều khoản cấm; thay bằng cam kết bảo mật bí mật kinh doanh (NDA). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Phân tích sai số và các trường hợp biên còn tồn tại}
+
+Mặc dù đạt hiệu năng rất cao, quá trình phân tích ma trận lỗi trên 124 mẫu thử nghiệm giúp nhóm nhận diện một số trường hợp biên (Edge Cases) dẫn đến sai số cục bộ:
+\begin{itemize}
+  \item \textbf{Lỗi phân đoạn do câu văn phi cấu trúc kéo dài:} Trong một số hợp đồng do cá nhân tự soạn thảo, người viết gộp toàn bộ thỏa thuận về đặt cọc, thanh toán và xử lý vi phạm vào một đoạn văn duy nhất dài hơn 500 từ mà không sử dụng bất kỳ tiêu đề Điều hay Khoản nào. Khi đó, \texttt{ClauseSegmenter} buộc phải dựa vào ranh giới ngắt đoạn dòng (Newline boundary), dẫn đến việc bộ phân tích phải xử lý một khối văn bản chứa quá nhiều thực thể đối nghịch cùng lúc.
+  \item \textbf{Nhiễu ký tự quang học do chữ ký tay đè lên văn bản in:} Trên các tài liệu quét chất lượng thấp, khi chữ ký tay hoặc con dấu đỏ đóng đè trực tiếp lên số tiền phạt vi phạm, giải thuật nhị phân hóa Otsu đôi khi làm dính nét chữ, khiến Vision OCR đọc nhầm số tiền (ví dụ: nhận dạng nhầm ``30.000.000'' thành ``80.000.000'').
+  \item \textbf{Sử dụng từ ngữ địa phương cổ hoặc biệt ngữ nghề nghiệp:} Một số hợp đồng thuê kho bãi sử dụng các thuật ngữ như ``tiền hoa hồng giao kèo'', ``tiền trầu cau'' để ám chỉ tiền cọc, khiến luồng Sparse BM25 không khớp được từ khóa và phải phụ thuộc hoàn toàn vào luồng Dense Retrieval.
+\end{itemize}
+
+Những phân tích sai số chân thực này là cơ sở quan trọng để nhóm định hình lộ trình nâng cấp và tối ưu hóa hệ thống trong phần Kết luận của báo cáo.
+
+% =====================================================================
+%  PHẦN KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+% =====================================================================
+\unnumberedchapter{KẾT LUẬN}
+
+\section*{1. Tổng kết các kết quả đạt được của đề tài}
+\addcontentsline{toc}{section}{1. Tổng kết các kết quả đạt được của đề tài}
+
+Đề tài tiểu luận môn học \textbf{``Ứng dụng Document AI và Hybrid RAG trong rà soát rủi ro và đề xuất điều khoản hợp đồng dân sự, lao động tiếng Việt (NLP333)''} đã giải quyết trọn vẹn và có hệ thống bài toán tự động hóa rà soát, phát hiện rủi ro và kiến tạo phương án đàm phán hợp đồng pháp lý trong bối cảnh đặc thù của hệ thống pháp luật Việt Nam. Thông qua quá trình nghiên cứu lý thuyết chuyên sâu kết hợp hiện thực hóa phần mềm và thực nghiệm thực tế, công trình đã đạt được các kết quả khoa học và ứng dụng nổi bật sau:
+
+\begin{enumerate}[label=\alph*)]
+  \item \textbf{Về mặt phương pháp luận và kiến trúc hệ thống:} Đề tài đã đề xuất và xây dựng thành công kiến trúc xử lý 5 tầng phân rã chuyên sâu (5-layer Pipeline), bao gồm: Tầng tiếp nhận đa phương thức kết hợp định tuyến nhị phân Magic Bytes và thị giác máy tính OpenCV (Otsu thích nghi, Deskewing); Tầng phân đoạn điều khoản Regex và căn chỉnh Baseline Cosine Similarity tích hợp bộ phát hiện thiếu sót Omission Detector theo Nghị định số 02/2022/NĐ-CP; Tầng truy xuất tri thức lai Hybrid Legal RAG kết hợp điểm xác suất Okapi BM25, nhúng ngữ nghĩa dày đặc và thuật toán hợp nhất thứ hạng tương hỗ RRF ($k=60$); Tầng đa tác tử thông minh ràng buộc lược đồ Pydantic tích hợp cơ chế Phản biện Tự nhận thức (Reflection Critic); và Tầng tương tác Người trong vòng lặp (HITL) kết hợp bộ lắp ráp tài liệu tự động Document Assembler.
+  
+  \item \textbf{Về mặt xây dựng cơ sở tri thức và dữ liệu chuẩn:} Nhóm nghiên cứu đã số hóa và cấu trúc hóa hoàn chỉnh bộ cơ sở tri thức pháp lý gồm 44 quy tắc xử phạt và phân loại rủi ro đóng kín (30 quy tắc thuê nhà ở và 14 quy tắc lao động) với 11 trường thông tin chi tiết kèm liên kết dẫn chứng chính thức tới Cổng thông tin điện tử Pháp điển Việt Nam (\texttt{vbpl.vn}). Đồng thời, nhóm đã tự tạo lập và chuẩn hóa bộ dữ liệu kiểm thử vàng Golden Dataset gồm 124 mẫu văn bản hợp đồng đa dạng (phân tầng từ hợp đồng sạch âm tính, bẫy đơn lẻ, bẫy phức hợp cho đến hợp đồng quét/chụp thực tế bị nhiễu quang học).
+  
+  \item \textbf{Về mặt hiệu năng thực nghiệm định lượng:} Các kết quả thử nghiệm đối sánh độc lập khẳng định kiến trúc đề xuất NLP333 vượt trội hoàn toàn so với mô hình nền tảng PhoBERT-base (F1-score 75.1\%, FPR 8.3\%) và mô hình nguồn mở Qwen2.5-7B-Instruct (F1-score 86.4\%, FPR 4.1\%). Hệ thống đạt điểm số ấn tượng với \textbf{Precision 95.8\%}, \textbf{Recall 96.4\%}, \textbf{F1-score 96.1\%}, và đặc biệt là cơ chế phản biện nguyên văn đã triệt tiêu tỷ lệ báo động giả (FPR) xuống mức \textbf{0.0\%} trên tập kiểm định âm tính sạch. Thời gian đáp ứng toàn trình đạt trung bình \textbf{2.40 giây/văn bản}, bảo đảm khả năng vận hành thời gian thực.
+  
+  \item \textbf{Về giá trị ứng dụng thực tiễn và tính nhân bản:} Hệ thống không dừng lại ở việc phát hiện lỗi thụ động mà cung cấp kịch bản đàm phán 3 bước toàn diện theo 3 góc nhìn đối kháng (Bên A, Bên B và Trung lập), đạt điểm số đánh giá chuyên gia 4.75/5.0 về chất lượng tạo sinh. Giao diện trực quan trên nền tảng Streamlit cùng tính năng tự động xuất bản đồng thời tệp Redline DOCX và Clean DOCX tạo điều kiện thuận lợi cho cả người dân phổ thông lẫn luật sư chuyên nghiệp sử dụng ngay trong các giao dịch đời sống.
+\end{enumerate}
+
+\section*{2. Những hạn chế kỹ thuật hiện tại}
+\addcontentsline{toc}{section}{2. Những hạn chế kỹ thuật hiện tại}
+
+Bên cạnh những thành công mang tính đột phá, nhóm nghiên cứu thẳng thắn nhìn nhận hệ thống NLP333 vẫn còn tồn tại một số hạn chế kỹ thuật nhất định cần tiếp tục hoàn thiện:
+\begin{itemize}
+  \item \textbf{Phạm vi loại hình hợp đồng còn hẹp:} Hệ thống hiện mới tập trung chuyên sâu vào hai loại hình giao dịch là Hợp đồng thuê nhà ở dân sự và Hợp đồng lao động/thử việc; chưa bao quát được các loại hình hợp đồng kinh tế quy mô lớn như hợp đồng chuyển nhượng dự án bất động sản, hợp đồng tín dụng ngân hàng, hay hợp đồng mua bán hàng hóa quốc tế.
+  \item \textbf{Sự phụ thuộc vào hạ tầng điện toán đám mây:} Mặc dù lõi Hybrid RAG và bộ lọc phản biện chạy cục bộ rất nhanh, tác tử suy luận ngôn ngữ vẫn phụ thuộc một phần vào API mô hình ngôn ngữ lớn thương mại đám mây. Điều này có thể đặt ra những thách thức về quyền riêng tư và bảo mật dữ liệu tuyệt đối đối với các tổ chức tài chính hoặc cơ quan Nhà nước có yêu cầu bảo mật thông tin nội bộ nghiêm ngặt.
+  \item \textbf{Thách thức xử lý tài liệu quét chất lượng cực thấp:} Trong các trường hợp hình ảnh chụp hợp đồng bị nhòe mờ nghiêm trọng, chữ ký tay hoặc con dấu cơ quan đóng đè hoàn toàn lên câu chữ điều khoản, tầng xử lý ảnh nhị phân hóa cục bộ đôi khi vẫn gây ra hiện tượng dính nét, dẫn đến sai sót cục bộ trong quá trình nhận dạng số liệu bồi thường.
+\end{itemize}
+
+\section*{3. Định hướng nghiên cứu và phát triển trong tương lai}
+\addcontentsline{toc}{section}{3. Định hướng nghiên cứu và phát triển trong tương lai}
+
+Để đưa hệ thống trở thành một nền tảng Trợ lý Pháp lý Toàn diện (All-in-One LegalTech Copilot) phục vụ cộng đồng và doanh nghiệp tại Việt Nam, các hướng phát triển ưu tiên trong giai đoạn tiếp theo bao gồm:
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Mở rộng phạm vi bao phủ và tự động cập nhật văn bản pháp quy:} Mở rộng cơ sở tri thức pháp lý lên hơn 200 quy tắc bao quát thêm các lĩnh vực: Hợp đồng mua bán căn hộ chung cư, Hợp đồng hợp tác kinh doanh (BCC), Hợp đồng nhượng quyền thương mại và Thỏa thuận cổ đông. Xây dựng cơ chế tự động theo dõi và cập nhật cơ sở tri thức thời gian thực từ Cổng thông tin điện tử Chính phủ khi có luật mới được Quốc hội ban hành.
+  \item \textbf{Nghiên cứu mô hình ngôn ngữ nhỏ chuyên biệt chạy cục bộ (On-premise SLMs):} Ứng dụng kỹ thuật chắt lọc tri thức (Knowledge Distillation) và tinh chỉnh tham số hiệu quả (Parameter-Efficient Fine-Tuning -- PEFT/LoRA) trên các mô hình ngôn ngữ nhỏ như Qwen2.5-7B, Llama-3-8B hoặc PhoBERT cải tiến. Kết hợp kỹ thuật lượng tử hóa trọng số (4-bit/8-bit Quantization) để triển khai toàn bộ hệ thống trên các máy chủ nội bộ không cần kết nối mạng Internet, bảo đảm tuyệt đối bí mật kinh doanh cho doanh nghiệp.
+  \item \textbf{Nâng cấp tầng thị giác máy tính với mô hình LayoutLMv3:} Thay thế chuỗi tiền xử lý rời rạc bằng các mô hình học sâu hiểu cấu trúc bố cục trang tài liệu đa phương thức (Document Layout Analysis) để bóc tách chính xác các bảng biểu phức tạp, con dấu và nhận biết chữ viết tay bổ sung trên lề hợp đồng.
+  \item \textbf{Tích hợp hợp đồng thông minh (Smart Legal Contracts):} Nghiên cứu tích hợp hệ thống với công nghệ chuỗi khối (Blockchain) để tự động hóa việc ký số điện tử an toàn và giám sát thực thi các nghĩa vụ thanh toán ngay sau khi hợp đồng được rà soát và phê duyệt hợp pháp.
+\end{enumerate}
+
+% =====================================================================
+%  TÀI LIỆU THAM KHẢO
+% =====================================================================
+\begin{thebibliography}{99}
+
+% --- Nhóm Văn bản Quy phạm Pháp luật ---
+\bibitem{blds2015}
+Quốc hội nước Cộng hòa Xã hội Chủ nghĩa Việt Nam (2015), 
+\textit{Bộ luật Dân sự}, 
+Luật số 91/2015/QH13, ban hành ngày 24 tháng 11 năm 2015, có hiệu lực từ ngày 01 tháng 01 năm 2017.
+
+\bibitem{luatnhao2023}
+Quốc hội nước Cộng hòa Xã hội Chủ nghĩa Việt Nam (2023), 
+\textit{Luật Nhà ở}, 
+Luật số 27/2023/QH15, ban hành ngày 27 tháng 11 năm 2023, có hiệu lực từ ngày 01 tháng 08 năm 2024.
+
+\bibitem{bldt2019}
+Quốc hội nước Cộng hòa Xã hội Chủ nghĩa Việt Nam (2019), 
+\textit{Bộ luật Lao động}, 
+Luật số 45/2019/QH14, ban hành ngày 20 tháng 11 năm 2019, có hiệu lực từ ngày 01 tháng 01 năm 2021.
+
+\bibitem{nd02_2022}
+Chính phủ nước Cộng hòa Xã hội Chủ nghĩa Việt Nam (2022), 
+\textit{Nghị định số 02/2022/NĐ-CP quy định chi tiết thi hành một số điều của Luật Kinh doanh bất động sản}, 
+ban hành ngày 06 tháng 01 năm 2022, có hiệu lực từ ngày 01 tháng 03 năm 2022.
+
+\bibitem{nd12_2022}
+Chính phủ nước Cộng hòa Xã hội Chủ nghĩa Việt Nam (2022), 
+\textit{Nghị định số 12/2022/NĐ-CP quy định xử phạt vi phạm hành chính trong lĩnh vực lao động, bảo hiểm xã hội, người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng}, 
+ban hành ngày 17 tháng 01 năm 2022, có hiệu lực từ ngày 17 tháng 01 năm 2022.
+
+\bibitem{nd145_2020}
+Chính phủ nước Cộng hòa Xã hội Chủ nghĩa Việt Nam (2020), 
+\textit{Nghị định số 145/2020/NĐ-CP quy định chi tiết và hướng dẫn thi hành một số điều của Bộ luật Lao động về điều kiện lao động và quan hệ lao động}, 
+ban hành ngày 14 tháng 12 năm 2020, có hiệu lực từ ngày 01 tháng 02 năm 2021.
+
+% --- Nhóm Công trình Khoa học Quốc tế và Trong nước ---
+\bibitem{vaswani2017}
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., \& Polosukhin, I. (2017), 
+``Attention is all you need'', 
+\textit{Advances in Neural Information Processing Systems (NeurIPS 2017)}, Vol. 30, pp. 5998--6008.
+
+\bibitem{robertson2009}
+Robertson, S., \& Zaragoza, H. (2009), 
+``The probabilistic relevance framework: BM25 and beyond'', 
+\textit{Foundations and Trends in Information Retrieval}, Vol. 3, No. 4, pp. 333--389.
+
+\bibitem{cormack2009}
+Cormack, G. V., Clarke, C. L., \& Buettcher, S. (2009), 
+``Reciprocal rank fusion outperforms Condorcet and individual rank learning methods'', 
+\textit{Proceedings of the 32nd International ACM SIGIR Conference on Research and Development in Information Retrieval}, pp. 758--759.
+
+\bibitem{lewis2020}
+Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., K\"{u}ttler, H., Lewis, M., Yih, W. T., Rockt\"{a}schel, T., Riedel, S., \& Kiela, D. (2020), 
+``Retrieval-augmented generation for knowledge-intensive NLP tasks'', 
+\textit{Advances in Neural Information Processing Systems (NeurIPS 2020)}, Vol. 33, pp. 9459--9474.
+
+\bibitem{shinn2023}
+Shinn, N., Cassano, F., Gopinath, A., Narasimhan, K., \& Yao, S. (2023), 
+``Reflexion: Language agents with verbal reinforcement learning'', 
+\textit{Advances in Neural Information Processing Systems (NeurIPS 2023)}, Vol. 36, pp. 8634--8652.
+
+\bibitem{phobert2020}
+Nguyen, D. Q., \& Nguyen, A. T. (2020), 
+``PhoBERT: Pre-trained language models for Vietnamese'', 
+\textit{Findings of the Association for Computational Linguistics: EMNLP 2020}, pp. 1037--1042.
+
+\bibitem{hendrycks2021}
+Hendrycks, D., Burns, C., Chen, A., Ball, S. (2021), 
+``CUAD: An expert-annotated NLP dataset for legal contract review'', 
+\textit{Advances in Neural Information Processing Systems (NeurIPS 2021)}, Vol. 34, pp. 13008--13023.
+
+\bibitem{chalkidis2022}
+Chalkidis, I., Jana, A., Hartung, D., Bommarito, M., Androutsopoulos, I., Katz, D. M., \& Aletras, N. (2022), 
+``LexGLUE: A benchmark dataset for legal language understanding in English'', 
+\textit{Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (ACL 2022)}, pp. 4310--4330.
+
+\bibitem{xiao2021}
+Xiao, C., Hu, Z., Liu, Z., Tu, C., \& Sun, M. (2021), 
+``Legal natural language processing: A survey'', 
+\textit{Frontiers of Computer Science}, Vol. 15, No. 5, pp. 1--14.
+
+\bibitem{autogen2023}
+Wu, Q., Bansal, G., Zhang, J., Wu, Y., Li, B., Zhu, E., Jiang, L., Zhang, X., Zhang, S., Liu, J., Awadallah, A. H., White, R. W., Burger, D., \& Wang, C. (2023), 
+``AutoGen: Enabling next-gen LLM applications via multi-agent conversation'', 
+\textit{arXiv preprint arXiv:2308.08155}.
+
+\end{thebibliography}
+
+\end{document}

@@ -34,7 +34,7 @@ from src.utils.formatting import format_vnd, format_date
 # CẤU HÌNH TRANG STREAMLIT
 # ============================================================
 st.set_page_config(
-    page_title="LegalTech AI - Rà soát & Đàm phán Hợp đồng",
+    page_title="Document AI & Hybrid RAG - Rà soát Hợp đồng",
     page_icon="⚖️",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -900,7 +900,7 @@ with st.sidebar:
         <div class="legal-brand-icon">⚖️</div>
         <div class="legal-brand-text">
             <div class="legal-brand-title">LegalTech AI</div>
-            <div class="legal-brand-sub">Hệ thống Rà soát Hợp đồng</div>
+            <div class="legal-brand-sub">Document AI & Hybrid RAG</div>
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -989,7 +989,7 @@ with st.sidebar:
 # THANH ĐIỀU HƯỚNG TRÊN CÙNG (TOPBAR)
 # ============================================================
 topbar_title = {
-    "home": "TỔNG QUAN HỆ THỐNG · RÀ SOÁT HỢP ĐỒNG THÔNG MINH",
+    "home": "ỨNG DỤNG DOCUMENT AI & HYBRID RAG TRONG RÀ SOÁT RỦI RO HỢP ĐỒNG",
     "docs": "TÀI LIỆU KỸ THUẬT & BÁO CÁO THỰC NGHIỆM ĐỊNH LƯỢNG",
     "chat": "TRỢ LÝ THAM VẤN PHÁP LÝ & ĐÀM PHÁN HỢP ĐỒNG AI",
     "rules": "CƠ SỞ TRI THỨC PHÁP LÝ ĐÓNG KÍN (VBPL.VN)"
@@ -1014,8 +1014,8 @@ if st.session_state.active_page == "home":
     <div class="hero-banner-blue">
         <div class="hero-banner-left">
             <div class="hero-pill">LEGALTECH AI PIPELINE</div>
-            <h2>Rà Soát Rủi Ro & Đề Xuất Redline Hợp Đồng</h2>
-            <p>Hệ thống tự động phân tích hợp đồng bằng Document AI, đối sánh điều khoản chuẩn và áp dụng Dual-Track NLI để phát hiện bẫy pháp lý, đảm bảo quyền lợi bình đẳng theo pháp luật Việt Nam.</p>
+            <h2>Ứng Dụng Document AI & Hybrid RAG Rà Soát Rủi Ro & Đề Xuất Điều Khoản Hợp Đồng</h2>
+            <p>Hệ thống tự động rà soát rủi ro và đề xuất điều khoản hợp đồng dân sự, lao động tiếng Việt dựa trên Document AI và Hybrid Legal RAG.</p>
         </div>
         <div class="hero-banner-right">
             <div class="hero-stat-box">

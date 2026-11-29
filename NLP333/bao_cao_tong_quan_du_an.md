@@ -1,5 +1,5 @@
 # BÁO CÁO TỔNG QUAN DỰ ÁN NGHIÊN CỨU NLP
-## ĐỀ TÀI: HỆ THỐNG DOCUMENT AI VÀ HYBRID LEGAL RAG TRONG RÀ SOÁT, ĐÁNH GIÁ RỦI RO VÀ TỰ ĐỘNG SOẠN THẢO HỢP ĐỒNG DÂN SỰ & LAO ĐỘNG TIẾNG VIỆT
+## ĐỀ TÀI: ỨNG DỤNG DOCUMENT AI VÀ HYBRID RAG TRONG RÀ SOÁT RỦI RO VÀ ĐỀ XUẤT ĐIỀU KHOẢN HỢP ĐỒNG DÂN SỰ, LAO ĐỘNG TIẾNG VIỆT
 *Đã nâng cấp toàn diện theo phản hồi của Giảng viên hướng dẫn về Chiều sâu Kỹ thuật và Chiều rộng Bài toán*
 
 ---
